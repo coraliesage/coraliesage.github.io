@@ -217,10 +217,26 @@
   .bullets li::marker { content: "– "; color: var(--pale-blue); }
   .offline { background: var(--panel); border-radius: 12px; padding: 16px 20px; margin: 0 0 18px; }
   .offline p { margin: 0 0 12px; }
-  .hobby-row { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  .hobby-row li { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
-  .hobby-row svg { width: 30px; height: 30px; }
-  .ico { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hobbies { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+  .hobbies li { font-size: .95rem; }
+  .hobbies svg { width: 76px; height: 76px; display: block; margin: 0 auto 4px; overflow: visible; }
+  .ico { stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* reading: a page keeps turning */
+  .page-turn { transform-box: view-box; transform-origin: 32px 50px; animation: turn 3.2s ease-in-out infinite; }
+  @keyframes turn { 0%, 20% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 70%, 100% { transform: scaleX(1); } }
+  /* baking: steam rises off the cake */
+  .steam { fill: none; stroke: var(--pale-blue); stroke-width: 2.4; stroke-linecap: round; animation: steam 2.6s ease-in-out infinite; }
+  .steam:nth-of-type(2) { animation-delay: -.9s; } .steam:nth-of-type(3) { animation-delay: -1.7s; }
+  @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+  /* climbing: a flag flutters on the summit */
+  .flag { transform-box: fill-box; transform-origin: 0 50%; animation: flutter 1.1s ease-in-out infinite alternate; }
+  @keyframes flutter { from { transform: skewY(-8deg) scaleX(1); } to { transform: skewY(6deg) scaleX(.85); } }
+  /* running: the shoe bounces, speed lines whoosh */
+  .bounce { animation: bounce .9s ease-in-out infinite; }
+  @keyframes bounce { 50% { transform: translateY(-5px); } }
+  .whoosh { stroke: var(--pale-blue); stroke-width: 2.4; stroke-linecap: round; animation: whoosh .9s linear infinite; }
+  .whoosh:nth-of-type(2) { animation-delay: -.3s; } .whoosh:nth-of-type(3) { animation-delay: -.6s; }
+  @keyframes whoosh { 0% { transform: translateX(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-12px); opacity: 0; } }
 
   .colophon { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: .85rem; color: var(--soft-text); }
 
@@ -237,6 +253,7 @@
   @media (max-width: 600px) {
     body { font-size: 1.02rem; }
     .project { padding: 18px 16px 8px; }
+    .hobbies { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
   }
 </style>
 </head>
@@ -265,11 +282,11 @@
 
   <p class="updates-title">Recent</p>
   <ul class="updates">
-    <li><time>nov 2026</time><span>Finished the Technical AI Safety course at Zurich AI Safety.</span></li>
-    <li><time>fall 2026</time><span>Launched <a href="https://public-charters.coraliesage.com/">Public Charters</a>, a course project on public input into the Swiss AI Charter.</span></li>
-    <li><time>sep 2026</time><span>Started my semester project on the geometry of the assistant persona at the IVIA Lab.</span></li>
-    <li><time>jun 2026</time><span>Wrapped up our positional-bias project at the ETH AI Center (<a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>).</span></li>
-    <li><time>sep 2025</time><span>Joined the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> as a research assistant.</span></li>
+    <li><time>Nov 2026</time><span>Finished the Technical AI Safety course at Zurich AI Safety.</span></li>
+    <li><time>Fall 2026</time><span>Launched <a href="https://public-charters.coraliesage.com/">Public Charters</a>, a course project on public input into the Swiss AI Charter.</span></li>
+    <li><time>Sep 2026</time><span>Started my semester project on the geometry of the assistant persona at the IVIA Lab.</span></li>
+    <li><time>Jun 2026</time><span>Wrapped up our positional-bias project at the ETH AI Center (<a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>).</span></li>
+    <li><time>Sep 2025</time><span>Joined the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> as a research assistant.</span></li>
   </ul>
 </aside>
 
@@ -294,7 +311,7 @@
 
   <article class="project">
     <h3 class="project-title">The geometry of the assistant persona</h3>
-    <p class="project-meta">semester project · IVIA Lab, ETH Zürich · with Sinie van der Ben &amp; Prof. Mennatallah El-Assady · sep 2026 – now</p>
+    <p class="project-meta">semester project · IVIA Lab, ETH Zürich · with Sinie van der Ben &amp; Prof. Mennatallah El-Assady · Sep 2026 – now</p>
     <p>Instruction-tuned models talk to us as "the assistant". I'm studying whether that persona lives in a single direction or a whole subspace of the model's representation space, and whether it is structurally different from other concepts of similar activation density. I run the activation extraction at scale on the Alps supercomputer at CSCS.</p>
     <!-- TODO: add your proposal link, e.g. <div class="artefacts"><a href="...">proposal</a></div> -->
     <figure class="figure">
@@ -329,7 +346,7 @@
 
   <article class="project">
     <h3 class="project-title">Public input into the Swiss AI Charter</h3>
-    <p class="project-meta">Artificial Intelligence and Human Values · with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca · fall 2026</p>
+    <p class="project-meta">Artificial Intelligence and Human Values · with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca · Fall 2026</p>
     <p>Apertus, Switzerland's open LLM, is aligned against a short charter of principles rooted in Swiss democratic norms. <em>Public Charters</em> explores how public opinion platforms could let people weigh in on a charter like that: an institutional route to pluralism, rather than aggregating individual preferences.</p>
     <div class="artefacts">
       <a href="https://public-charters.coraliesage.com/">website</a>
@@ -359,7 +376,7 @@
 
   <article class="project">
     <h3 class="project-title">Positional bias in LLM judges</h3>
-    <p class="project-meta">AI Center Projects in ML Research · ETH AI Center · with Dr. Thomas Kleine Buening · feb – jun 2026</p>
+    <p class="project-meta">AI Center Projects in ML Research · ETH AI Center · with Dr. Thomas Kleine Buening · Feb – Jun 2026</p>
     <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure positional bias in Qwen3-8B and Apertus-8B on open preference datasets, benchmarked LLM-as-a-judge setups against prompt design and input formatting, and tried steering towards unbiased judgments with linear probes on the residual stream.</p>
     <div class="artefacts">
       <a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>
@@ -395,7 +412,7 @@
 
   <article class="project">
     <h3 class="project-title">Thinking outside the bias</h3>
-    <p class="project-meta">Computational Semantics for NLP · ETH Zürich · feb – jul 2025</p>
+    <p class="project-meta">Computational Semantics for NLP · ETH Zürich · Feb – Jul 2025</p>
     <p>A modular pipeline that detects and localizes social and gender bias inside chain-of-thought traces, so you can see at which reasoning step a stereotype enters, rather than only judging the final answer.</p>
     <div class="artefacts">
       <a href="https://github.com/Bruol/ThinkOutsideTheBias">code</a>
@@ -419,7 +436,7 @@
 
   <article class="project">
     <h3 class="project-title">Law &amp; Economics research assistant</h3>
-    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich · Prof. Stefan Bechtold · sep 2025 – now</p>
+    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich · Prof. Stefan Bechtold · Sep 2025 – now</p>
     <p>I build the data and ML side of empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
     <div class="artefacts">
       <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
@@ -431,7 +448,7 @@
 
   <article class="project">
     <h3 class="project-title">Squeezing the KV cache of 8B models</h3>
-    <p class="project-meta">Large-Scale AI Engineering · ETH Zürich · team of three · feb – jun 2026</p>
+    <p class="project-meta">Large-Scale AI Engineering · ETH Zürich · team of three · Feb – Jun 2026</p>
     <p>I led the TurboQuant workstream: KV-cache compression with a fused Triton decode kernel, giving 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B. The fun part was a failure: with 4-bit keys and 3-bit values, Apertus-8B's needle-in-a-haystack recall dropped to 0% while Qwen3-8B degraded gracefully. We traced it to Apertus value norms growing by more than 1,200× across layers.</p>
     <div class="artefacts">
       <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
@@ -464,11 +481,45 @@
 
   <div class="offline">
     <p>Off-screen, I'm usually reading (novels, long-form journalism, science, biographies), baking something, or outside climbing and running.</p>
-    <ul class="hobby-row" aria-label="Hobbies">
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M4 8c4-1.5 8-1 12 1.5C20 7 24 6.5 28 8v17c-4-1.5-8-1-12 1.5C12 24 8 23.5 4 25z" fill="var(--p-lilac)"/><path class="ico" d="M16 9.5v17" fill="none"/></svg>reading</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M6 15h20l-2 11H8z" fill="var(--p-peach)"/><path class="ico" d="M7 15c0-5 4-8 9-8s9 3 9 8" fill="none"/></svg>baking</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M3 27 12 9l5 8 4-5 8 15z" fill="var(--p-sky)"/></svg>climbing</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M4 20c3 0 5-1 7-4l3 2c1.5 1 3.5 1 5 .5l7 1.5c1 .5 1.5 1.5 1.5 2.5V24H4z" fill="var(--p-pink)"/></svg>running</li>
+    <ul class="hobbies" aria-label="Hobbies">
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ico" d="M6 16c9-3 18-2 26 3v32c-8-5-17-6-26-3z" fill="var(--p-lilac)"/>
+          <path class="ico" d="M58 16c-9-3-18-2-26 3v32c8-5 17-6 26-3z" fill="var(--p-lilac)"/>
+          <g class="page-turn"><path class="ico" d="M32 19c6-3.5 13-4 20-2v30c-7-2-14-1.5-20 2z" fill="var(--bg)"/>
+          <path class="ico" d="M38 25h9M38 31h9M38 37h6" fill="none" stroke-width="1.6"/></g>
+        </svg>reading
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="steam" d="M24 18c-3-4 3-6 0-10"/>
+          <path class="steam" d="M32 16c-3-4 3-6 0-10"/>
+          <path class="steam" d="M40 18c-3-4 3-6 0-10"/>
+          <path class="ico" d="M12 34h40l-4 20H16z" fill="var(--p-peach)"/>
+          <path class="ico" d="M12 34c0-7 9-11 20-11s20 4 20 11z" fill="var(--p-pink)"/>
+          <path class="ico" d="M20 42v8M28 42v8M36 42v8M44 42v8" fill="none" stroke-width="1.6"/>
+        </svg>baking
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ico" d="M4 56 24 22l8 12 8-10 20 32z" fill="var(--p-sky)"/>
+          <path class="ico" d="M19 30l5 4 5-5" fill="none" stroke-width="1.8"/>
+          <path class="ico" d="M24 22V8" fill="none"/>
+          <path class="flag ico" d="M24 8h14l-4 5 4 5H24z" fill="var(--p-mint)" stroke-width="1.8"/>
+        </svg>climbing
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <line class="whoosh" x1="2" y1="30" x2="12" y2="30"/>
+          <line class="whoosh" x1="0" y1="38" x2="10" y2="38"/>
+          <line class="whoosh" x1="4" y1="46" x2="12" y2="46"/>
+          <g class="bounce">
+            <path class="ico" d="M16 40c5 0 8-2 11-7l5 3c3 2 7 2 10 1l12 3c2 1 3 2.5 3 4.5V48H16z" fill="var(--p-aqua)"/>
+            <path class="ico" d="M16 48h41" fill="none"/>
+            <path class="ico" d="M30 36l3-3M34 38l3-3" fill="none" stroke-width="1.8"/>
+          </g>
+        </svg>running
+      </li>
     </ul>
   </div>
 
