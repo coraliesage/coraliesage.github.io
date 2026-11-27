@@ -10,232 +10,259 @@
 <meta property="og:title" content="Coralie Sage">
 <meta property="og:description" content="MSc Computer Science, ETH Zürich. Model personas, pluralistic alignment, AI and democracy.">
 <meta property="og:image" content="https://coraliesage.com/assets/images/bio-photo.jpg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E6DFFF' stroke='%23002FA7' stroke-width='4'/%3E%3Cpath d='M32 14C33 26 38 31 50 32C38 33 33 38 32 50C31 38 26 33 14 32C26 31 31 26 32 14Z' fill='%23002FA7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E3EFFF'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23002FA7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* ================= palette ================= */
+  /* ---------- colours & type ---------- */
   :root {
-    --paper:#FFFFFF; --note:#E3EFFF; --card:#FFFFFF; --ink:#111225; --muted:#5B5E73;
-    --head:#002FA7; --link:#002FA7; --lav:#A9C9F5; --lavlight:#E3EFFF; --sky:#D8E6FF;
-    --butter:#DCF1E8; --rose:#FFD9E8; --rule:#E3EAF5; --shadow:#A9C9F5; --fixed-ink:#111225;
-    --display:'Fraunces', Georgia, serif;
-    --serif:'Source Serif 4', Georgia, serif;
-    --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
-    color-scheme: light;
+    --bg: #FFFFFF;
+    --text: #111225;
+    --soft-text: #5B5E73;
+    --blue: #002FA7;          /* ultramarine: text accents, links, figure lines */
+    --pale-blue: #A9C9F5;     /* main accent */
+    --mist: #E3EFFF;          /* light accent fills */
+    --panel: #F2F7FF;         /* project panels */
+    --hairline: #DCE6F5;
+    /* pastel set used in tags and figures */
+    --p-lilac: #ECE3FF; --p-sky: #DDEEFF; --p-mint: #DDF6E7;
+    --p-pink: #FFE3EE;  --p-peach: #FFE6D2; --p-aqua: #DBF5F3;
+    --f-display: 'Fraunces', Georgia, serif;
+    --f-body: 'Source Serif 4', Georgia, serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   }
 
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 1.1rem/1.65 var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--f-body);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    counter-reset: section;
   }
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
-  ::selection { background: var(--lavlight); }
+  a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--pale-blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .15s;
+  }
+  a:hover { text-decoration-color: var(--blue); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--pale-blue); outline-offset: 2px; }
   p { margin: 0 0 1em; }
-  h2 { font: 500 1.7rem/1.2 var(--display); color: var(--head); margin: 64px 0 18px; letter-spacing: -.01em; }
-  h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 10px; background: var(--lav); border-radius: 2px; }
-  h3 { font: italic 500 1.25rem/1.3 var(--display); color: var(--head); margin: 0 0 8px; }
 
-  /* ================= sidebar ================= */
-  .side { position: fixed; top: 0; bottom: 0; left: 0; width: 330px; padding: 44px 26px 32px 40px; overflow-y: auto; scrollbar-width: none; }
-  .side::-webkit-scrollbar { display: none; }
-  .photo { position: relative; width: 190px; height: 220px; margin: 0 0 22px; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: 999px 999px 18px 18px; border: 2px solid var(--head); box-shadow: 6px 6px 0 var(--lav); display: block; }
-  .name { font: italic 500 2.1rem/1.05 var(--display); color: var(--head); margin: 0; letter-spacing: -.015em; }
-  .tagline { font-size: .98rem; color: var(--muted); margin: 8px 0 18px; line-height: 1.45; }
-  nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
-  nav.toc a { font: 500 .8rem/1 var(--mono); text-decoration: none; color: var(--head); background: var(--card); border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 11px; }
-  nav.toc a:hover { border-color: var(--link); color: var(--link); }
-  .icons { display: flex; gap: 12px; margin: 0 0 26px; }
-  .icons a { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--lavlight); color: var(--head); }
-  .icons a:hover { background: var(--lav); color: var(--fixed-ink); }
-  .icons svg { width: 18px; height: 18px; fill: currentColor; }
-  .side h2 { font-size: 1.15rem; margin: 0 0 6px; }
-  .side h2::after { width: 30px; height: 2px; margin-top: 6px; }
-  ul.news { list-style: none; padding: 0; margin: 0; font-size: .92rem; line-height: 1.45; }
-  ul.news li { padding: 9px 0; border-top: 1px dashed var(--rule); }
-  ul.news li:first-child { border-top: 0; }
-  ul.news .d { display: block; font: .74rem/1.4 var(--mono); color: var(--muted); letter-spacing: .03em; }
-
-  /* ================= main ================= */
-  main { max-width: 40rem; margin: 0 0 0 max(380px, calc(50% - 14rem)); padding: 64px 24px 80px 0; }
-  .hi { font-size: 1.22rem; line-height: 1.6; }
-  .hi strong { font-weight: 600; }
-  .interests { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .interests li { font: .82rem/1 var(--mono); padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--head); color: var(--fixed-ink); }
-  .interests li:nth-child(6n+1) { background: #ECE3FF; } .interests li:nth-child(6n+2) { background: #DDEEFF; }
-  .interests li:nth-child(6n+3) { background: #DDF6E7; } .interests li:nth-child(6n+4) { background: #FFE3EE; }
-  .interests li:nth-child(6n+5) { background: #FFE6D2; } .interests li:nth-child(6n) { background: #DBF5F3; }
-  .interests li { transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
-  .interests li:nth-child(odd):hover { transform: rotate(-3deg) scale(1.05); } .interests li:nth-child(even):hover { transform: rotate(3deg) scale(1.05); }
-
-  /* project cards */
-  .proj { background: #F2F7FF; border: 1.5px solid #DCE8FA; border-radius: 14px; padding: 22px 24px 10px; margin: 0 0 28px; }
-  .meta { font: .8rem/1.5 var(--mono); color: var(--muted); margin: 0 0 12px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
-  .links a { font: 500 .8rem/1 var(--mono); text-decoration: none; color: var(--fixed-ink); background: var(--lavlight); border: 1.5px solid var(--head); border-radius: 6px; padding: 7px 10px; box-shadow: 2px 2px 0 var(--head); transition: transform .12s, box-shadow .12s; }
-  .links a:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--head); }
-  .links a::before { content: "↗ "; }
-
-  /* window figures */
-  .win { background: var(--card); border: 2px solid var(--head); border-radius: 6px; box-shadow: 6px 6px 0 var(--shadow); margin: 16px 6px 18px 0; overflow: hidden; }
-  .bar-top { display: flex; align-items: center; gap: 7px; padding: 8px 12px; border-bottom: 2px solid var(--head); font: 12px/1 var(--mono); color: var(--head); background: var(--note); }
-  .bar-top i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--head); }
-  .bar-top i:nth-child(1) { background: #FFE3EE; } .bar-top i:nth-child(2) { background: #FFE6D2; } .bar-top i:nth-child(3) { background: #DDF6E7; }
-  .bar-top span { margin-left: auto; opacity: .85; }
-  .win svg { display: block; width: 100%; height: auto; padding: 12px 14px 2px; }
-  .win svg text { font-family: var(--mono); fill: var(--muted); font-size: 12px; }
-  .win figcaption { font-size: .9rem; line-height: 1.45; color: var(--muted); padding: 2px 16px 14px; font-style: italic; }
-
-  /* svg shared */
-  .ln { stroke: var(--rule); stroke-width: 1.2; fill: none; }
-  .ink { stroke: var(--head); stroke-width: 1.8; fill: none; }
-  .sk { fill: var(--muted); opacity: .22; }
-  .boxf { fill: var(--card); stroke: var(--head); stroke-width: 1.8; }
-  .shad { fill: var(--shadow); opacity: .9; }
-
-  /* fig 1: persona geometry */
-  #figPersona .plane { fill: var(--lavlight); stroke: var(--head); stroke-width: 1.6; stroke-dasharray: 5 4; }
-  #figPersona .pt { stroke: var(--head); stroke-width: 1.3; }
-  #figPersona .pt.asst { fill: var(--link); }
-  #figPersona .pt.other { fill: #DDEEFF; }
-  #figPersona .pt.other.b { fill: #FFE6D2; }
-  #figPersona .pt.other.c { fill: #FFE3EE; }
-  #figPersona .float { animation: float 4s ease-in-out infinite; transform-box: fill-box; }
-  #figPersona .float:nth-child(3n) { animation-duration: 5.2s; animation-delay: -1s; }
-  #figPersona .float:nth-child(3n+1) { animation-duration: 3.6s; animation-delay: -2s; }
-  @keyframes float { 50% { transform: translate(3px,-6px); } }
-  #figPersona .vec { stroke: var(--link); stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; animation: march 1.2s linear infinite; }
-  @keyframes march { to { stroke-dashoffset: -22; } }
-  #figPersona .glow { fill: var(--lav); opacity: .0; animation: glow 3s ease-in-out infinite; }
-  @keyframes glow { 50% { opacity: .35; } }
-
-  /* fig 2: charter */
-  #figCharter .bar { transform-box: fill-box; transform-origin: left center; animation: fill 5s ease-in-out infinite; }
-  #figCharter .agree { fill: #DDF6E7; } #figCharter .pass { fill: #ECE3FF; } #figCharter .dis { fill: #FFE3EE; }
-  #figCharter .bar, #figCharter .chip rect { stroke: var(--fixed-ink); stroke-width: 1; }
-  @keyframes fill { 0% { transform: scaleX(.1); } 40%, 80% { transform: scaleX(1); } 100% { transform: scaleX(.1); } }
-  #figCharter .chip { animation: fly 5s ease-in-out infinite; }
-  #figCharter .chip:nth-of-type(2) { animation-delay: -1.6s; }
-  #figCharter .chip:nth-of-type(3) { animation-delay: -3.2s; }
-  @keyframes fly { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateX(-150px); opacity: 1; } 85%, 100% { transform: translateX(-170px); opacity: 0; } }
-  #figCharter .chip text { fill: var(--fixed-ink); font-size: 11px; }
-
-  /* fig 3: judge */
-  #figJudge .resp { transition: transform .8s cubic-bezier(.5,0,.2,1); }
-  #figJudge.swap #respA { transform: translateY(78px); }
-  #figJudge.swap #respB { transform: translateY(-78px); }
-  #figJudge .tag { font: 600 15px var(--mono); fill: var(--fixed-ink); }
-  #figJudge .tagbg.a { fill: #DDEEFF; } #figJudge .tagbg.b { fill: #FFE6D2; }
-  #figJudge .tagbg { stroke: var(--fixed-ink); stroke-width: 1.3; }
-  #figJudge .win1 { fill: none; stroke: var(--link); stroke-width: 3; stroke-dasharray: 7 5; animation: march 1.2s linear infinite; }
-  #figJudge .verdict { font-size: 13px; fill: var(--head); }
-  #figJudge .bot { fill: var(--lavlight); stroke: var(--head); stroke-width: 1.8; }
-  #figJudge .eye { fill: var(--head); }
-
-  /* fig 4: kv cache */
-  #figKV .full { fill: #DDEEFF; stroke: var(--fixed-ink); stroke-width: 1.2; }
-  #figKV .fullv { fill: #FFE3EE; stroke: var(--fixed-ink); stroke-width: 1.2; }
-  #figKV .q { transform-box: fill-box; transform-origin: left center; animation: squeeze 4.5s cubic-bezier(.6,0,.3,1) infinite; }
-  @keyframes squeeze { 0%, 15% { transform: scaleX(1); } 45%, 85% { transform: scaleX(.4545); } 100% { transform: scaleX(1); } }
-  #figKV .ctx { fill: #DDF6E7; stroke: var(--fixed-ink); stroke-width: 1.2; transform-box: fill-box; transform-origin: left center; animation: grow 4.5s cubic-bezier(.6,0,.3,1) infinite; }
-  @keyframes grow { 0%, 15% { transform: scaleX(.667); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(.667); } }
-  #figKV .big { font-size: 15px; fill: var(--head); font-weight: 500; }
-
-  /* fig 5: chain of thought */
-  #figCoT .step rect { fill: var(--card); stroke: var(--head); stroke-width: 1.6; }
-  #figCoT .step.hit rect { animation: hit 6s ease-in-out infinite; }
-  @keyframes hit { 0%, 45% { fill: var(--card); } 55%, 90% { fill: #FFE3EE; } 100% { fill: var(--card); } }
-  #figCoT .lens { animation: scan 6s ease-in-out infinite; }
-  #figCoT .lens circle { fill: var(--lav); fill-opacity: .25; stroke: var(--link); stroke-width: 2.4; }
-  #figCoT .lens line { stroke: var(--link); stroke-width: 3.5; stroke-linecap: round; }
-  @keyframes scan { 0% { transform: translateX(0); } 50%, 90% { transform: translateX(234px); } 100% { transform: translateX(0); } }
-  #figCoT .note { opacity: 0; animation: note 6s ease-in-out infinite; }
-  @keyframes note { 0%, 50% { opacity: 0; } 58%, 88% { opacity: 1; } 100% { opacity: 0; } }
-  #figCoT .note text { fill: #B0245C; font-size: 12px; }
-  #figCoT .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
-
-  /* lists */
-  ul.plain { padding-left: 1.2em; margin: 0 0 1em; }
-  ul.plain li { margin: 0 0 10px; }
-  ul.plain li::marker { color: var(--lav); }
-  .callout { background: var(--note); border-left: 3px solid var(--lav); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 0 0 26px; }
-  .callout p:last-child { margin: 0; }
-
-  /* off-screen icons */
-  .fun { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
-  .fun li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .95rem; line-height: 1.3; }
-  .fun li:nth-child(odd) svg { transform: rotate(-6deg); } .fun li:nth-child(even) svg { transform: rotate(5deg); }
-  .fun svg { width: 70px; height: 70px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-  .fun li:hover svg { transform: rotate(0) scale(1.08); }
-  .fun .o { stroke: var(--head); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-  footer { margin-top: 70px; font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 16px; }
-
-  @media (prefers-reduced-motion: reduce) { html:not(.moving) *, html:not(.moving) *::before, html:not(.moving) *::after { animation: none !important; transition: none !important; } }
-
-  /* responsive */
-  @media (max-width: 1080px) {
-    .side { position: static; width: auto; max-width: 40rem; margin: 0 auto; padding: 40px 22px 0; overflow: visible; }
-    main { margin: 0 auto; padding: 0 22px 60px; }
+  /* ---------- page layout: sticky profile column + content column ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 40rem);
+    gap: 72px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
   }
-  @media (max-width: 560px) {
+  .profile {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 52px 0 40px;
+  }
+  .content { padding: 56px 0 90px; }
+
+  /* ---------- profile column ---------- */
+  .portrait {
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    object-fit: cover; object-position: 50% 35%;
+    border: 2px solid var(--blue);
+    box-shadow: 0 0 0 8px var(--mist);
+    margin: 8px 0 26px 8px;
+    display: block;
+  }
+  .my-name { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 2.05rem; line-height: 1.1; color: var(--blue); margin: 0; }
+  .role { color: var(--soft-text); font-size: .97rem; line-height: 1.5; margin: 8px 0 18px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; padding: 0; list-style: none; font-family: var(--f-mono); font-size: .82rem; }
+  .jump a { text-decoration: none; }
+  .jump a:hover { text-decoration: underline; text-decoration-color: var(--pale-blue); }
+  .socials { display: flex; gap: 10px; margin: 0 0 30px; }
+  .socials a { width: 34px; height: 34px; border-radius: 10px; background: var(--mist); color: var(--blue); display: grid; place-items: center; }
+  .socials a:hover { background: var(--pale-blue); }
+  .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+  .updates-title { font-family: var(--f-mono); font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft-text); margin: 0 0 10px; }
+  .updates { list-style: none; margin: 0; padding: 0; font-size: .92rem; line-height: 1.45; }
+  .updates li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+  .updates time { font-family: var(--f-mono); font-size: .74rem; white-space: nowrap; color: var(--blue); padding-top: 2px; }
+
+  /* ---------- content ---------- */
+  .intro-lead { font-size: 1.22rem; line-height: 1.6; }
+  .topics { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics li { font-family: var(--f-mono); font-size: .8rem; padding: 6px 12px; border-radius: 8px; color: var(--text); }
+  .topics li:nth-child(6n+1) { background: var(--p-lilac); } .topics li:nth-child(6n+2) { background: var(--p-sky); }
+  .topics li:nth-child(6n+3) { background: var(--p-mint); }  .topics li:nth-child(6n+4) { background: var(--p-pink); }
+  .topics li:nth-child(6n+5) { background: var(--p-peach); } .topics li:nth-child(6n)   { background: var(--p-aqua); }
+
+  .section-title {
+    font-family: var(--f-display); font-weight: 500; font-size: 1.75rem; line-height: 1.2;
+    color: var(--blue); margin: 70px 0 20px;
+  }
+  .section-title::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+    display: block;
+    font-family: var(--f-mono); font-size: .75rem; letter-spacing: .14em; color: var(--soft-text);
+    margin-bottom: 2px;
+  }
+
+  .project { background: var(--panel); border-radius: 16px; padding: 24px 26px 12px; margin: 0 0 22px; }
+  .project-title { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 1.27rem; line-height: 1.3; color: var(--blue); margin: 0 0 6px; }
+  .project-meta { font-family: var(--f-mono); font-size: .78rem; line-height: 1.55; color: var(--soft-text); margin: 0 0 12px; }
+  .artefacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+  .artefacts a { font-family: var(--f-mono); font-size: .78rem; text-decoration: none; color: var(--blue); background: var(--bg); border: 1px solid var(--pale-blue); border-radius: 999px; padding: 5px 13px; }
+  .artefacts a::after { content: " ↗"; }
+  .artefacts a:hover { background: var(--mist); }
+
+  /* figures, styled like figures in a paper */
+  .figure { background: var(--bg); border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 16px 12px; margin: 8px 0 16px; }
+  .fig-label { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 4px; }
+  .figure svg { width: 100%; height: auto; display: block; }
+  .figure svg text { font-family: var(--f-mono); font-size: 12px; fill: var(--soft-text); }
+  .figure figcaption { font-size: .9rem; line-height: 1.45; color: var(--soft-text); margin-top: 6px; }
+  .figure figcaption b { color: var(--text); font-weight: 600; }
+
+  /* svg building blocks */
+  .axis { stroke: var(--hairline); stroke-width: 1.3; fill: none; }
+  .stroke { stroke: var(--blue); stroke-width: 1.7; fill: none; }
+  .line-ph { fill: var(--soft-text); opacity: .2; }
+  .boxed { fill: var(--bg); stroke: var(--blue); stroke-width: 1.6; }
+
+  /* Fig 1 - persona */
+  .persona-plane { fill: var(--p-lilac); stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .dot { stroke: var(--blue); stroke-width: 1.2; }
+  .dot-asst { fill: var(--blue); }
+  .drift { transform-box: fill-box; animation: drift 4.4s ease-in-out infinite; }
+  .drift:nth-child(2n) { animation-duration: 5.6s; animation-delay: -1.4s; }
+  .drift:nth-child(3n) { animation-duration: 3.8s; animation-delay: -2.6s; }
+  @keyframes drift { 50% { transform: translate(2px, -5px); } }
+  .persona-dir { stroke: var(--blue); stroke-width: 2; fill: none; stroke-dasharray: 2 6; stroke-linecap: round; animation: flow 1.4s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -16; } }
+
+  /* Fig 2 - charter */
+  .vote { transform-box: fill-box; transform-origin: 0 50%; animation: tally 5.2s ease-in-out infinite; stroke: var(--text); stroke-width: .8; }
+  .v-yes { fill: #BFE9D0; } .v-pass { fill: var(--p-lilac); } .v-no { fill: #FFC9DC; }
+  @keyframes tally { 0% { transform: scaleX(.15); } 45%, 82% { transform: scaleX(1); } 100% { transform: scaleX(.15); } }
+  .opinion { animation: arrive 5.2s ease-in-out infinite; }
+  .opinion:nth-of-type(2) { animation-delay: -1.7s; } .opinion:nth-of-type(3) { animation-delay: -3.4s; }
+  @keyframes arrive { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 72% { transform: translateX(-140px); opacity: 1; } 88%, 100% { transform: translateX(-160px); opacity: 0; } }
+  .opinion rect { stroke: var(--text); stroke-width: .8; }
+  .figure .opinion text { fill: var(--text); font-size: 11px; }
+
+  /* Fig 3 - judge */
+  .answer { transition: transform .8s cubic-bezier(.5,0,.2,1); }
+  #judgeFig.flipped #ansA { transform: translateY(78px); }
+  #judgeFig.flipped #ansB { transform: translateY(-78px); }
+  .badge-a { fill: var(--p-sky); } .badge-b { fill: var(--p-peach); }
+  .badge-a, .badge-b { stroke: var(--text); stroke-width: 1.2; }
+  .figure .badge-letter { font-size: 15px; font-weight: 500; fill: var(--text); }
+  .preferred { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 2 6; stroke-linecap: round; animation: flow 1.4s linear infinite; }
+  .judge-face { fill: var(--mist); stroke: var(--blue); stroke-width: 1.7; }
+  .figure .verdict { fill: var(--blue); font-size: 13px; }
+
+  /* Fig 4 - chain of thought */
+  .cot-step rect { fill: var(--bg); stroke: var(--blue); stroke-width: 1.5; }
+  .cot-step.biased rect { animation: flag 6s ease-in-out infinite; }
+  @keyframes flag { 0%, 45% { fill: var(--bg); } 55%, 90% { fill: var(--p-pink); } 100% { fill: var(--bg); } }
+  .scanner { animation: scan 6s ease-in-out infinite; }
+  .scanner rect { fill: var(--pale-blue); fill-opacity: .28; stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  @keyframes scan { 0% { transform: translateX(0); } 50%, 90% { transform: translateX(234px); } 100% { transform: translateX(0); } }
+  .flag-note { opacity: 0; animation: note 6s ease-in-out infinite; }
+  @keyframes note { 0%, 50% { opacity: 0; } 58%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  .figure .flag-note text { fill: #B0245C; }
+  .link-arrow { stroke: var(--soft-text); stroke-width: 1.4; fill: none; }
+
+  /* Fig 5 - kv cache */
+  .kv-k { fill: var(--p-sky); } .kv-v { fill: var(--p-pink); } .kv-ctx { fill: var(--p-mint); }
+  .kv-k, .kv-v, .kv-ctx { stroke: var(--text); stroke-width: 1; }
+  .shrink { transform-box: fill-box; transform-origin: 0 50%; animation: shrink 4.6s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes shrink { 0%, 15% { transform: scaleX(1); } 45%, 85% { transform: scaleX(.4545); } 100% { transform: scaleX(1); } }
+  .extend { transform-box: fill-box; transform-origin: 0 50%; animation: extend 4.6s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes extend { 0%, 15% { transform: scaleX(.667); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(.667); } }
+  .figure .kv-headline { font-size: 15px; fill: var(--blue); }
+
+  /* elsewhere + hobbies */
+  .bullets { padding-left: 1.1em; margin: 0 0 1.2em; }
+  .bullets li { margin: 0 0 9px; padding-left: 4px; }
+  .bullets li::marker { content: "– "; color: var(--pale-blue); }
+  .offline { background: var(--panel); border-radius: 12px; padding: 16px 20px; margin: 0 0 18px; }
+  .offline p { margin: 0 0 12px; }
+  .hobby-row { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .hobby-row li { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+  .hobby-row svg { width: 30px; height: 30px; }
+  .ico { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .colophon { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: .85rem; color: var(--soft-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 40rem); gap: 0; justify-content: center; padding: 0 22px; }
+    .profile { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .content { padding-top: 24px; }
+  }
+  @media (max-width: 600px) {
     body { font-size: 1.02rem; }
-    .proj { padding: 16px 14px 6px; }
-    .fun { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+    .project { padding: 18px 16px 8px; }
   }
 </style>
 </head>
 <body>
+<div class="layout">
 
+<!-- ================= PROFILE ================= -->
+<aside class="profile" aria-label="Profile">
+  <img class="portrait" src="assets/images/bio-photo.jpg" alt="Photo of Coralie Sage">
+  <h1 class="my-name">Coralie Sage</h1>
+  <p class="role">MSc Computer Science, ETH Zürich<br>model personas · pluralistic alignment · AI &amp; democracy</p>
 
-<!-- ================= SIDEBAR ================= -->
-<aside class="side" aria-label="Profile">
-  <div class="photo">
-    <img src="assets/images/bio-photo.jpg" alt="Photo of Coralie Sage in a forest">
-  </div>
-  <h1 class="name">Coralie Sage</h1>
-  <p class="tagline">MSc Computer Science, ETH Zürich<br>model personas · pluralistic alignment · AI &amp; democracy</p>
+  <ul class="jump" aria-label="Sections">
+    <li><a href="#research">research</a></li>
+    <li><a href="#more">more projects</a></li>
+    <li><a href="#elsewhere">elsewhere</a></li>
+    <li><a href="#contact">contact</a></li>
+    <li><a href="cv.pdf">cv</a></li>
+  </ul>
 
-  <nav class="toc" aria-label="Sections">
-    <a href="#research">research</a>
-    <a href="#more">more projects</a>
-    <a href="#elsewhere">elsewhere</a>
-    <a href="#contact">contact</a>
-    <a href="cv.pdf">cv</a>
-  </nav>
-
-  <div class="icons">
+  <div class="socials">
     <a href="mailto:cosage@ethz.ch" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a>
     <a href="https://github.com/cosage-ethz" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
     <a href="https://www.linkedin.com/in/coraliesage/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg></a>
   </div>
 
-  <section aria-labelledby="news-h">
-    <h2 id="news-h">News</h2>
-    <ul class="news">
-      <li><span class="d">nov 2026</span>Finished the Technical AI Safety course at Zurich AI Safety.</li>
-      <li><span class="d">fall 2026</span>Launched <a href="https://public-charters.coraliesage.com/">Public Charters</a>, a course project on public input into the Swiss AI Charter.</li>
-      <li><span class="d">sep 2026</span>Started my semester project on the geometry of the assistant persona at the IVIA Lab.</li>
-      <li><span class="d">jun 2026</span>Wrapped up our positional-bias project at the ETH AI Center (<a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>).</li>
-      <li><span class="d">sep 2025</span>Joined the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> as a research assistant.</li>
-    </ul>
-  </section>
+  <p class="updates-title">Recent</p>
+  <ul class="updates">
+    <li><time>nov 2026</time><span>Finished the Technical AI Safety course at Zurich AI Safety.</span></li>
+    <li><time>fall 2026</time><span>Launched <a href="https://public-charters.coraliesage.com/">Public Charters</a>, a course project on public input into the Swiss AI Charter.</span></li>
+    <li><time>sep 2026</time><span>Started my semester project on the geometry of the assistant persona at the IVIA Lab.</span></li>
+    <li><time>jun 2026</time><span>Wrapped up our positional-bias project at the ETH AI Center (<a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>).</span></li>
+    <li><time>sep 2025</time><span>Joined the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> as a research assistant.</span></li>
+  </ul>
 </aside>
 
-<!-- ================= MAIN ================= -->
-<main id="top">
+<!-- ================= CONTENT ================= -->
+<main class="content">
 
-  <p class="hi">Hi! I'm <strong>Coralie</strong>, an MSc student in Computer Science at ETH Zürich, majoring in Machine Intelligence with a minor in Data Management.</p>
+  <p class="intro-lead">Hi! I'm <strong>Coralie</strong>, an MSc student in Computer Science at ETH Zürich, majoring in Machine Intelligence with a minor in Data Management.</p>
   <p>I'm interested in what is going on inside language models when they play a character, and in who should get a say in what that character values. Right now that means interpretability of model personas, pluralistic alignment, and the places where AI meets democracy, law and governance.</p>
   <p>I work as a research assistant at the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> with Prof. Stefan Bechtold, and I wrote my bachelor's thesis in Prof. Roger Wattenhofer's DISCO group.</p>
 
-  <ul class="interests" aria-label="Research interests">
+  <ul class="topics" aria-label="Research interests">
     <li>mechanistic interpretability</li>
     <li>representation geometry</li>
     <li>model personas</li>
@@ -245,227 +272,207 @@
   </ul>
 
   <!-- ================= RESEARCH ================= -->
-  <h2 id="research">Research</h2>
+  <h2 class="section-title" id="research">Research</h2>
 
-  <!-- persona -->
-  <article class="proj">
-    <h3>The geometry of the assistant persona</h3>
-    <p class="meta">semester project · IVIA Lab, ETH Zürich · with Sinie van der Ben &amp; Prof. Mennatallah El-Assady · sep 2026 – now</p>
+  <article class="project">
+    <h3 class="project-title">The geometry of the assistant persona</h3>
+    <p class="project-meta">semester project · IVIA Lab, ETH Zürich · with Sinie van der Ben &amp; Prof. Mennatallah El-Assady · sep 2026 – now</p>
     <p>Instruction-tuned models talk to us as "the assistant". I'm studying whether that persona lives in a single direction or a whole subspace of the model's representation space, and whether it is structurally different from other concepts of similar activation density. I run the activation extraction at scale on the Alps supercomputer at CSCS.</p>
-    <!-- TODO: add your proposal link here, e.g. <a href="...">proposal</a> inside .links -->
-    <figure class="win" id="figPersona">
-      <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>assistant_persona.ipynb</span></div>
-      <svg viewBox="0 0 520 210" aria-hidden="true">
-        <line class="ln" x1="40" y1="190" x2="500" y2="190"/><line class="ln" x1="40" y1="190" x2="40" y2="16"/><line class="ln" x1="40" y1="190" x2="150" y2="120"/>
-        <polygon class="glow" points="170,150 360,112 440,160 250,198"/>
-        <polygon class="plane" points="170,150 360,112 440,160 250,198"/>
-        <text x="352" y="104">assistant subspace?</text>
-        <path class="vec" d="M40 190 Q 160 120 300 150"/>
-        <text x="62" y="140">persona vector</text>
+    <!-- TODO: add your proposal link, e.g. <div class="artefacts"><a href="...">proposal</a></div> -->
+    <figure class="figure">
+      <p class="fig-label">Fig. 1 · persona geometry</p>
+      <svg viewBox="0 0 520 200" aria-hidden="true">
+        <line class="axis" x1="40" y1="186" x2="500" y2="186"/><line class="axis" x1="40" y1="186" x2="40" y2="14"/><line class="axis" x1="40" y1="186" x2="150" y2="116"/>
+        <polygon class="persona-plane" points="170,146 360,108 440,156 250,194"/>
+        <text x="352" y="100">assistant subspace?</text>
+        <path class="persona-dir" d="M40 186 Q 160 116 300 146"/>
+        <text x="62" y="136">persona vector</text>
         <g>
-          <circle class="pt asst float" cx="230" cy="160" r="7"/>
-          <circle class="pt asst float" cx="282" cy="146" r="7"/>
-          <circle class="pt asst float" cx="330" cy="166" r="7"/>
-          <circle class="pt asst float" cx="372" cy="140" r="7"/>
-          <circle class="pt asst float" cx="300" cy="182" r="7"/>
-          <circle class="pt asst float" cx="252" cy="182" r="7"/>
-          <circle class="pt other float" cx="120" cy="48" r="7"/>
-          <circle class="pt other b float" cx="190" cy="70" r="7"/>
-          <circle class="pt other c float" cx="430" cy="52" r="7"/>
-          <circle class="pt other float" cx="490" cy="70" r="7" style="fill:#DDF6E7"/>
-          <circle class="pt other b float" cx="96" cy="100" r="7" style="fill:#ECE3FF"/>
-          <circle class="pt other c float" cx="250" cy="38" r="7"/>
-          <circle class="pt other float" cx="470" cy="176" r="7" style="fill:#DBF5F3"/>
+          <circle class="dot dot-asst drift" cx="230" cy="156" r="7"/>
+          <circle class="dot dot-asst drift" cx="282" cy="142" r="7"/>
+          <circle class="dot dot-asst drift" cx="330" cy="162" r="7"/>
+          <circle class="dot dot-asst drift" cx="372" cy="136" r="7"/>
+          <circle class="dot dot-asst drift" cx="300" cy="178" r="7"/>
+          <circle class="dot dot-asst drift" cx="252" cy="178" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-sky)" cx="120" cy="46" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-peach)" cx="190" cy="66" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-pink)" cx="430" cy="50" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-mint)" cx="490" cy="70" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-lilac)" cx="96" cy="98" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-pink)" cx="250" cy="34" r="7"/>
+          <circle class="dot drift" style="fill:var(--p-aqua)" cx="470" cy="172" r="7"/>
         </g>
-        <circle class="pt asst" cx="56" cy="22" r="5"/><text x="66" y="26">assistant</text>
-        <circle class="pt other" cx="146" cy="22" r="5"/><text x="156" y="26">other concepts</text>
+        <circle class="dot dot-asst" cx="56" cy="16" r="5"/><text x="66" y="20">assistant</text>
+        <circle class="dot" style="fill:var(--p-sky)" cx="146" cy="16" r="5"/><text x="156" y="20">other concepts</text>
       </svg>
-      <figcaption>A direction, or a whole subspace? A schematic of the question, not results.</figcaption>
+      <figcaption><b>Fig. 1.</b> A direction, or a whole subspace? A schematic of the question, not results.</figcaption>
     </figure>
   </article>
 
-  <!-- charter -->
-  <article class="proj">
-    <h3>Public input into the Swiss AI Charter</h3>
-    <p class="meta">Artificial Intelligence and Human Values · with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca · fall 2026</p>
+  <article class="project">
+    <h3 class="project-title">Public input into the Swiss AI Charter</h3>
+    <p class="project-meta">Artificial Intelligence and Human Values · with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca · fall 2026</p>
     <p>Apertus, Switzerland's open LLM, is aligned against a short charter of principles rooted in Swiss democratic norms. <em>Public Charters</em> explores how public opinion platforms could let people weigh in on a charter like that: an institutional route to pluralism, rather than aggregating individual preferences.</p>
-    <div class="links">
+    <div class="artefacts">
       <a href="https://public-charters.coraliesage.com/">website</a>
       <a href="https://github.com/cosage-ethz/public-charters">code</a>
     </div>
-    <figure class="win" id="figCharter">
-      <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>public-charters.coraliesage.com</span></div>
-      <svg viewBox="0 0 520 200" aria-hidden="true">
-        <rect class="shad" x="26" y="16" width="300" height="176" rx="4"/>
-        <rect class="boxf" x="20" y="10" width="300" height="176" rx="4"/>
-        <text x="36" y="34" style="fill:var(--head);font-weight:500">CHARTER · draft</text>
-        <g>
-          <rect class="sk" x="36" y="52" width="110" height="7" rx="3"/>
-          <rect class="bar agree" x="160" y="48" width="90" height="14" rx="3"/><rect class="bar pass" x="250" y="48" width="26" height="14" rx="3" style="animation-delay:.2s"/><rect class="bar dis" x="276" y="48" width="28" height="14" rx="3" style="animation-delay:.4s"/>
-          <rect class="sk" x="36" y="86" width="96" height="7" rx="3"/>
-          <rect class="bar agree" x="160" y="82" width="60" height="14" rx="3" style="animation-delay:-.6s"/><rect class="bar pass" x="220" y="82" width="34" height="14" rx="3" style="animation-delay:-.4s"/><rect class="bar dis" x="254" y="82" width="50" height="14" rx="3" style="animation-delay:-.2s"/>
-          <rect class="sk" x="36" y="120" width="116" height="7" rx="3"/>
-          <rect class="bar agree" x="160" y="116" width="112" height="14" rx="3" style="animation-delay:-1.2s"/><rect class="bar pass" x="272" y="116" width="18" height="14" rx="3" style="animation-delay:-1s"/><rect class="bar dis" x="290" y="116" width="14" height="14" rx="3" style="animation-delay:-.8s"/>
-          <rect class="sk" x="36" y="154" width="84" height="7" rx="3"/>
-          <rect class="bar agree" x="160" y="150" width="40" height="14" rx="3" style="animation-delay:-2s"/><rect class="bar pass" x="200" y="150" width="56" height="14" rx="3" style="animation-delay:-1.8s"/><rect class="bar dis" x="256" y="150" width="48" height="14" rx="3" style="animation-delay:-1.6s"/>
-        </g>
-        <g class="chip"><rect x="420" y="40" width="84" height="24" rx="12" fill="#ECE3FF"/><text x="434" y="56">"neutral!"</text></g>
-        <g class="chip"><rect x="420" y="94" width="84" height="24" rx="12" fill="#DBF5F3"/><text x="430" y="110">"explain it"</text></g>
-        <g class="chip"><rect x="420" y="148" width="84" height="24" rx="12" fill="#FFE6D2"/><text x="436" y="164">"agree"</text></g>
-        <text x="420" y="194">citizen input →</text>
+    <figure class="figure">
+      <p class="fig-label">Fig. 2 · public charters</p>
+      <svg viewBox="0 0 520 196" aria-hidden="true">
+        <rect class="boxed" x="20" y="8" width="300" height="176" rx="8"/>
+        <text x="36" y="32" style="fill:var(--blue)">charter · draft</text>
+        <rect class="line-ph" x="36" y="50" width="110" height="7" rx="3"/>
+        <rect class="vote v-yes" x="160" y="46" width="90" height="14" rx="3"/><rect class="vote v-pass" x="250" y="46" width="26" height="14" rx="3" style="animation-delay:.2s"/><rect class="vote v-no" x="276" y="46" width="28" height="14" rx="3" style="animation-delay:.4s"/>
+        <rect class="line-ph" x="36" y="84" width="96" height="7" rx="3"/>
+        <rect class="vote v-yes" x="160" y="80" width="60" height="14" rx="3" style="animation-delay:-.6s"/><rect class="vote v-pass" x="220" y="80" width="34" height="14" rx="3" style="animation-delay:-.4s"/><rect class="vote v-no" x="254" y="80" width="50" height="14" rx="3" style="animation-delay:-.2s"/>
+        <rect class="line-ph" x="36" y="118" width="116" height="7" rx="3"/>
+        <rect class="vote v-yes" x="160" y="114" width="112" height="14" rx="3" style="animation-delay:-1.2s"/><rect class="vote v-pass" x="272" y="114" width="18" height="14" rx="3" style="animation-delay:-1s"/><rect class="vote v-no" x="290" y="114" width="14" height="14" rx="3" style="animation-delay:-.8s"/>
+        <rect class="line-ph" x="36" y="152" width="84" height="7" rx="3"/>
+        <rect class="vote v-yes" x="160" y="148" width="40" height="14" rx="3" style="animation-delay:-2s"/><rect class="vote v-pass" x="200" y="148" width="56" height="14" rx="3" style="animation-delay:-1.8s"/><rect class="vote v-no" x="256" y="148" width="48" height="14" rx="3" style="animation-delay:-1.6s"/>
+        <g class="opinion"><rect x="420" y="38" width="84" height="24" rx="12" style="fill:var(--p-lilac)"/><text x="434" y="54">"neutral!"</text></g>
+        <g class="opinion"><rect x="420" y="92" width="84" height="24" rx="12" style="fill:var(--p-aqua)"/><text x="430" y="108">"explain it"</text></g>
+        <g class="opinion"><rect x="420" y="146" width="84" height="24" rx="12" style="fill:var(--p-peach)"/><text x="436" y="162">"agree"</text></g>
+        <text x="420" y="192">citizen input →</text>
       </svg>
-      <figcaption>Opinions flow in, and each principle shows where people agree, pass or disagree.</figcaption>
+      <figcaption><b>Fig. 2.</b> Opinions flow in, and each principle shows where people agree, pass or disagree.</figcaption>
     </figure>
   </article>
 
-  <!-- positional bias -->
-  <article class="proj">
-    <h3>Positional bias in LLM judges</h3>
-    <p class="meta">AI Center Projects in ML Research · ETH AI Center · with Dr. Thomas Kleine Buening · feb – jun 2026</p>
+  <article class="project">
+    <h3 class="project-title">Positional bias in LLM judges</h3>
+    <p class="project-meta">AI Center Projects in ML Research · ETH AI Center · with Dr. Thomas Kleine Buening · feb – jun 2026</p>
     <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure positional bias in Qwen3-8B and Apertus-8B on open preference datasets, benchmarked LLM-as-a-judge setups against prompt design and input formatting, and tried steering towards unbiased judgments with linear probes on the residual stream.</p>
-    <div class="links">
+    <div class="artefacts">
       <a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>
       <a href="https://github.com/lindeli31/Training_better_preference_models">code</a>
     </div>
-    <figure class="win">
-      <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>judge_eval.py</span></div>
-      <svg id="figJudge" viewBox="0 0 520 190" aria-hidden="true">
-        <rect class="win1" x="104" y="18" width="250" height="66" rx="6"/>
-        <g class="resp" id="respA">
-          <rect class="boxf" x="110" y="24" width="238" height="54" rx="5"/>
-          <rect class="tagbg a" x="122" y="38" width="28" height="26" rx="5"/><text class="tag" x="130" y="57">A</text>
-          <rect class="sk" x="164" y="38" width="160" height="7" rx="3"/><rect class="sk" x="164" y="54" width="120" height="7" rx="3"/>
+    <figure class="figure">
+      <p class="fig-label">Fig. 3 · judge order effects</p>
+      <svg id="judgeFig" viewBox="0 0 520 176" aria-hidden="true">
+        <rect class="preferred" x="104" y="14" width="250" height="66" rx="8"/>
+        <g class="answer" id="ansA">
+          <rect class="boxed" x="110" y="20" width="238" height="54" rx="6"/>
+          <rect class="badge-a" x="122" y="34" width="28" height="26" rx="6"/><text class="badge-letter" x="131" y="53">A</text>
+          <rect class="line-ph" x="164" y="34" width="160" height="7" rx="3"/><rect class="line-ph" x="164" y="50" width="120" height="7" rx="3"/>
         </g>
-        <g class="resp" id="respB">
-          <rect class="boxf" x="110" y="102" width="238" height="54" rx="5"/>
-          <rect class="tagbg b" x="122" y="116" width="28" height="26" rx="5"/><text class="tag" x="130" y="135">B</text>
-          <rect class="sk" x="164" y="116" width="150" height="7" rx="3"/><rect class="sk" x="164" y="132" width="130" height="7" rx="3"/>
+        <g class="answer" id="ansB">
+          <rect class="boxed" x="110" y="98" width="238" height="54" rx="6"/>
+          <rect class="badge-b" x="122" y="112" width="28" height="26" rx="6"/><text class="badge-letter" x="131" y="131">B</text>
+          <rect class="line-ph" x="164" y="112" width="150" height="7" rx="3"/><rect class="line-ph" x="164" y="128" width="130" height="7" rx="3"/>
         </g>
-        <text x="28" y="56">slot 1</text><text x="28" y="134">slot 2</text>
-        <g transform="translate(400 50)">
-          <rect class="bot" x="0" y="0" width="70" height="56" rx="12"/>
-          <circle class="eye" cx="22" cy="26" r="5"/><circle class="eye" cx="48" cy="26" r="5"/>
-          <path d="M24 42 q11 7 22 0" class="ink"/>
-          <line x1="35" y1="0" x2="35" y2="-12" class="ink"/><circle cx="35" cy="-15" r="4" fill="var(--lav)" stroke="var(--head)" stroke-width="1.5"/>
+        <text x="28" y="52">first</text><text x="28" y="130">second</text>
+        <g transform="translate(404 40)">
+          <rect class="judge-face" x="0" y="0" width="66" height="54" rx="14"/>
+          <circle cx="21" cy="24" r="4.5" fill="var(--blue)"/><circle cx="45" cy="24" r="4.5" fill="var(--blue)"/>
+          <path class="stroke" d="M24 39 q9 6 18 0"/>
         </g>
-        <text class="verdict" x="384" y="134" id="verdictTxt">judge picks A</text>
-        <text x="384" y="152">(always slot 1)</text>
-        <path d="M398 100 L360 60" class="ink" stroke-dasharray="4 4"/>
+        <text class="verdict" x="388" y="124" id="verdict">judge picks A</text>
+        <text x="388" y="142">(always the first)</text>
+        <path class="stroke" d="M400 86 L362 56" stroke-dasharray="3 4"/>
       </svg>
-      <figcaption>Swap the order and the verdict flips: the judge keeps choosing slot 1.</figcaption>
+      <figcaption><b>Fig. 3.</b> Swap the order and the verdict flips: the judge keeps choosing the first answer.</figcaption>
     </figure>
   </article>
 
-  <!-- CoT -->
-  <article class="proj">
-    <h3>Thinking outside the bias</h3>
-    <p class="meta">Computational Semantics for NLP · ETH Zürich · feb – jul 2025</p>
+  <article class="project">
+    <h3 class="project-title">Thinking outside the bias</h3>
+    <p class="project-meta">Computational Semantics for NLP · ETH Zürich · feb – jul 2025</p>
     <p>A modular pipeline that detects and localizes social and gender bias inside chain-of-thought traces, so you can see at which reasoning step a stereotype enters, rather than only judging the final answer.</p>
-    <div class="links">
+    <div class="artefacts">
       <a href="https://github.com/Bruol/ThinkOutsideTheBias">code</a>
     </div>
-    <figure class="win" id="figCoT">
-      <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>cot_trace.jsonl</span></div>
-      <svg viewBox="0 0 520 150" aria-hidden="true">
-        <g class="step"><rect x="20" y="40" width="94" height="50" rx="8"/><rect class="sk" x="32" y="56" width="66" height="6" rx="3"/><rect class="sk" x="32" y="70" width="46" height="6" rx="3"/><text x="40" y="108">step 1</text></g>
-        <path class="arrow" d="M116 65 h16"/>
-        <g class="step"><rect x="134" y="40" width="94" height="50" rx="8"/><rect class="sk" x="146" y="56" width="70" height="6" rx="3"/><rect class="sk" x="146" y="70" width="54" height="6" rx="3"/><text x="154" y="108">step 2</text></g>
-        <path class="arrow" d="M230 65 h16"/>
-        <g class="step hit"><rect x="248" y="40" width="94" height="50" rx="8"/><rect class="sk" x="260" y="56" width="60" height="6" rx="3"/><rect class="sk" x="260" y="70" width="66" height="6" rx="3"/><text x="268" y="108">step 3</text></g>
-        <path class="arrow" d="M344 65 h16"/>
-        <g class="step"><rect x="362" y="40" width="94" height="50" rx="8"/><rect class="sk" x="374" y="56" width="58" height="6" rx="3"/><rect class="sk" x="374" y="70" width="40" height="6" rx="3"/><text x="378" y="108">answer</text></g>
-        <g class="lens"><circle cx="62" cy="62" r="26"/><line x1="81" y1="81" x2="96" y2="96"/></g>
-        <g class="note"><text x="236" y="132">↑ stereotype enters here</text></g>
+    <figure class="figure">
+      <p class="fig-label">Fig. 4 · reasoning trace</p>
+      <svg viewBox="0 0 520 140" aria-hidden="true">
+        <g class="cot-step"><rect x="20" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="32" y="46" width="66" height="6" rx="3"/><rect class="line-ph" x="32" y="60" width="46" height="6" rx="3"/><text x="44" y="98">step 1</text></g>
+        <path class="link-arrow" d="M116 55 h16"/>
+        <g class="cot-step"><rect x="134" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="146" y="46" width="70" height="6" rx="3"/><rect class="line-ph" x="146" y="60" width="54" height="6" rx="3"/><text x="158" y="98">step 2</text></g>
+        <path class="link-arrow" d="M230 55 h16"/>
+        <g class="cot-step biased"><rect x="248" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="260" y="46" width="60" height="6" rx="3"/><rect class="line-ph" x="260" y="60" width="66" height="6" rx="3"/><text x="272" y="98">step 3</text></g>
+        <path class="link-arrow" d="M344 55 h16"/>
+        <g class="cot-step"><rect x="362" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="374" y="46" width="58" height="6" rx="3"/><rect class="line-ph" x="374" y="60" width="40" height="6" rx="3"/><text x="382" y="98">answer</text></g>
+        <g class="scanner"><rect x="12" y="22" width="110" height="66" rx="14"/></g>
+        <g class="flag-note"><text x="240" y="124">↑ stereotype enters here</text></g>
       </svg>
-      <figcaption>Scanning the reasoning, step by step, for where bias creeps in.</figcaption>
+      <figcaption><b>Fig. 4.</b> Checking the reasoning step by step for where bias creeps in.</figcaption>
     </figure>
   </article>
 
-  <!-- RA -->
-  <article class="proj">
-    <h3>Law &amp; Economics research assistant</h3>
-    <p class="meta">Center for Law &amp; Economics, ETH Zürich · Prof. Stefan Bechtold · sep 2025 – now</p>
+  <article class="project">
+    <h3 class="project-title">Law &amp; Economics research assistant</h3>
+    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich · Prof. Stefan Bechtold · sep 2025 – now</p>
     <p>I build the data and ML side of empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
-    <div class="links">
+    <div class="artefacts">
       <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
     </div>
   </article>
 
   <!-- ================= MORE PROJECTS ================= -->
-  <h2 id="more">More projects</h2>
+  <h2 class="section-title" id="more">More projects</h2>
 
-  <article class="proj">
-    <h3>Squeezing the KV cache of 8B models</h3>
-    <p class="meta">Large-Scale AI Engineering · ETH Zürich · team of three · feb – jun 2026</p>
+  <article class="project">
+    <h3 class="project-title">Squeezing the KV cache of 8B models</h3>
+    <p class="project-meta">Large-Scale AI Engineering · ETH Zürich · team of three · feb – jun 2026</p>
     <p>I led the TurboQuant workstream: KV-cache compression with a fused Triton decode kernel, giving 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B. The fun part was a failure: with 4-bit keys and 3-bit values, Apertus-8B's needle-in-a-haystack recall dropped to 0% while Qwen3-8B degraded gracefully. We traced it to Apertus value norms growing by more than 1,200× across layers.</p>
-    <div class="links">
+    <div class="artefacts">
       <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
     </div>
-    <figure class="win" id="figKV">
-      <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>turboquant.triton</span></div>
-      <svg viewBox="0 0 520 150" aria-hidden="true">
+    <figure class="figure">
+      <p class="fig-label">Fig. 5 · kv-cache compression</p>
+      <svg viewBox="0 0 520 140" aria-hidden="true">
         <text x="20" y="30">kv cache</text>
-        <g class="q">
-          <rect class="full" x="110" y="16" width="190" height="22" rx="3"/>
-          <rect class="fullv" x="300" y="16" width="190" height="22" rx="3"/>
+        <g class="shrink">
+          <rect class="kv-k" x="110" y="16" width="190" height="22" rx="4"/>
+          <rect class="kv-v" x="300" y="16" width="190" height="22" rx="4"/>
         </g>
         <text x="110" y="54">keys + values (fp16 → 4-bit K / 3-bit V)</text>
-        <text x="20" y="94">context</text>
-        <rect class="ctx" x="110" y="80" width="380" height="22" rx="3"/>
-        <text class="big" x="110" y="136">2.2× smaller cache  →  1.5× longer context</text>
+        <text x="20" y="92">context</text>
+        <rect class="kv-ctx extend" x="110" y="78" width="380" height="22" rx="4"/>
+        <text class="kv-headline" x="110" y="130">2.2× smaller cache  →  1.5× longer context</text>
       </svg>
-      <figcaption>Quantizing keys and values shrinks the cache, and the freed memory goes to longer context.</figcaption>
+      <figcaption><b>Fig. 5.</b> Quantizing keys and values shrinks the cache, and the freed memory goes to longer context.</figcaption>
     </figure>
   </article>
 
   <!-- ================= ELSEWHERE ================= -->
-  <h2 id="elsewhere">Elsewhere</h2>
-  <ul class="plain">
+  <h2 class="section-title" id="elsewhere">Elsewhere</h2>
+  <ul class="bullets">
     <li>Worked as an <strong>investment analyst</strong> at Matterwave Ventures, a deep-tech venture capital fund in Munich.</li>
-    <li>Built and configured systems at <strong>u-blox</strong>, including a real-time geospatial classifier and GPS chips for ETH research satellites.</li>
+    <li>Built a real-time geospatial classifier and configured GPS chips for ETH research satellites at <strong>u-blox</strong>.</li>
     <li>Served as head of legal &amp; finance, and later auditor, at the <strong>ETH Cyber Group</strong>, and helped run cybersecurity public-policy competitions.</li>
     <li>Mentored junior and high-school students in maths and programming.</li>
   </ul>
 
-  <div class="callout">
+  <div class="offline">
     <p>Off-screen, I'm usually reading (novels, long-form journalism, science, biographies), baking something, or outside climbing and running.</p>
+    <ul class="hobby-row" aria-label="Hobbies">
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M4 8c4-1.5 8-1 12 1.5C20 7 24 6.5 28 8v17c-4-1.5-8-1-12 1.5C12 24 8 23.5 4 25z" fill="var(--p-lilac)"/><path class="ico" d="M16 9.5v17" fill="none"/></svg>reading</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M6 15h20l-2 11H8z" fill="var(--p-peach)"/><path class="ico" d="M7 15c0-5 4-8 9-8s9 3 9 8" fill="none"/></svg>baking</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M3 27 12 9l5 8 4-5 8 15z" fill="var(--p-sky)"/></svg>climbing</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ico" d="M4 20c3 0 5-1 7-4l3 2c1.5 1 3.5 1 5 .5l7 1.5c1 .5 1.5 1.5 1.5 2.5V24H4z" fill="var(--p-pink)"/></svg>running</li>
+    </ul>
   </div>
 
-  <ul class="fun" aria-label="Hobbies">
-    <li>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M8 14c8-3 16-2 24 3 8-5 16-6 24-3v36c-8-3-16-2-24 3-8-5-16-6-24-3V14z" fill="#ECE3FF"/><path class="o" fill="none" d="M32 17v36"/></svg>
-      <span>reading</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M12 30h40l-4 22H16z" fill="#DCF1E8"/><path class="o" fill="none" d="M14 30c0-9 8-14 18-14s18 5 18 14"/><path class="o" fill="none" d="M32 16v-6M26 10h12"/><circle cx="24" cy="23" r="2.4" fill="#FFD9E8" stroke="var(--head)" stroke-width="1.6"/></svg>
-      <span>baking</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M6 54 24 20l10 16 8-10 16 28z" fill="#D8E6FF"/><path class="o" fill="none" d="M20 28l4 4 4-4"/><circle cx="48" cy="14" r="5" fill="#DCF1E8" stroke="var(--head)" stroke-width="2.4"/></svg>
-      <span>climbing</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M10 40c6 0 10-2 14-8l6 4c3 2 7 2 10 1l14 3c2 1 3 3 3 5v3H10z" fill="#FFD9E8"/><path class="o" fill="none" d="M10 48h47"/><path class="o" fill="none" d="M26 30l3 3M30 27l3 3"/></svg>
-      <span>running</span>
-    </li>
-  </ul>
-
   <!-- ================= CONTACT ================= -->
-  <h2 id="contact">Contact</h2>
+  <h2 class="section-title" id="contact">Contact</h2>
   <p>The best way to reach me is by email at <a href="mailto:cosage@ethz.ch">cosage@ethz.ch</a>. I'm happy to chat about interpretability, model personas, or AI and democratic institutions. You can also find me on <a href="https://github.com/cosage-ethz">GitHub</a> and <a href="https://www.linkedin.com/in/coraliesage/">LinkedIn</a>, or read my <a href="cv.pdf">CV</a>.</p>
 
-  <footer>© 2026 Coralie Sage · Zurich, Switzerland</footer>
+  <p class="colophon">© 2026 Coralie Sage · Zurich, Switzerland</p>
 </main>
+</div>
 
 <script>
-  // judge figure: swap the two answers; the verdict follows slot 1
+  // Fig. 3: swap the two answers every few seconds; the verdict always goes to whichever is first
   (function () {
-    var fig = document.getElementById('figJudge'), txt = document.getElementById('verdictTxt');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fig || reduce) return;
+    var fig = document.getElementById('judgeFig');
+    var verdict = document.getElementById('verdict');
+    if (!fig || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var flipped = false;
     setInterval(function () {
-      var swapped = fig.classList.toggle('swap');
-      setTimeout(function () { txt.textContent = swapped ? 'judge picks B' : 'judge picks A'; }, 700);
+      flipped = !flipped;
+      fig.classList.toggle('flipped', flipped);
+      setTimeout(function () { verdict.textContent = 'judge picks ' + (flipped ? 'B' : 'A'); }, 700);
     }, 2800);
   })();
 </script>
