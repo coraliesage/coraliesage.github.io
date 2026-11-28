@@ -10,30 +10,36 @@
 <meta property="og:title" content="Coralie Sage">
 <meta property="og:description" content="MSc Computer Science, ETH Zürich. Model personas, pluralistic alignment, AI and democracy.">
 <meta property="og:image" content="https://coraliesage.com/assets/images/bio-photo.jpg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E3EFFF'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23002FA7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'Redaction 35';
+    src: url('assets/fonts/redaction-35-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
   /* ---------- colours & type ---------- */
   :root {
     --bg: #FFFFFF;
     --text: #111225;
     --soft-text: #5B5E73;
-    --blue: #002FA7;          /* ultramarine: text accents, links, figure lines */
+    --blue: #002FA7;          /* ultramarine: text accents and links */
     --pale-blue: #A9C9F5;     /* main accent */
     --mist: #E3EFFF;          /* light accent fills */
     --panel: #F2F7FF;         /* project panels */
     --hairline: #DCE6F5;
-    /* pastel set used in tags and figures */
+    /* pastel set used in tags and hobby icons */
     --p-lilac: #ECE3FF; --p-sky: #DDEEFF; --p-mint: #DDF6E7;
     --p-pink: #FFE3EE;  --p-peach: #FFE6D2; --p-aqua: #DBF5F3;
     --f-display: 'Fraunces', Georgia, serif;
     --f-body: 'Source Serif 4', Georgia, serif;
     --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-    /* script font for your name. Alternatives: 'Pinyon Script', 'Allura', 'Caveat'
-       (also swap Dancing+Script:wght@500 in the Google Fonts link in <head>) */
-    --f-name: 'Dancing Script', cursive;
+    /* font for your name: Redaction 35 by MCKL (SIL Open Font License), self-hosted in assets/fonts */
+    --f-name: 'Redaction 35', Georgia, serif;
   }
 
   * { box-sizing: border-box; }
@@ -101,7 +107,7 @@
     margin: 8px 0 26px 8px;
     display: block;
   }
-  .my-name { font-family: var(--f-name); font-style: normal; font-weight: 500; font-size: 2.6rem; line-height: 1.05; color: var(--blue); margin: 0; }
+  .my-name { font-family: var(--f-name); font-style: normal; font-weight: 400; font-size: 2.35rem; line-height: 1.05; color: var(--blue); margin: 0; }
   .role { color: var(--soft-text); font-size: .97rem; line-height: 1.5; margin: 8px 0 18px; }
   .jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; padding: 0; list-style: none; font-family: var(--f-mono); font-size: .82rem; }
   .jump a { text-decoration: none; }
@@ -139,77 +145,14 @@
   .project { background: var(--panel); border-radius: 16px; padding: 24px 26px 12px; margin: 0 0 22px; }
   .project-title { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 1.27rem; line-height: 1.3; color: var(--blue); margin: 0 0 6px; }
   .project-meta { font-family: var(--f-mono); font-size: .78rem; line-height: 1.55; color: var(--soft-text); margin: 0 0 12px; }
+  .star { width: 1.25em; height: 1.75em; vertical-align: -0.5em; margin: 0 .3em 0 -.1em; fill: #F7C325; stroke: #E0A70E; stroke-width: 2.5; stroke-linejoin: round; overflow: visible; }
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 4px; }
+  .project-head .project-title { margin: 0; }
+  .project-date { font-family: var(--f-mono); font-size: .78rem; color: var(--blue); white-space: nowrap; }
   .artefacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
   .artefacts a { font-family: var(--f-mono); font-size: .78rem; text-decoration: none; color: var(--blue); background: var(--bg); border: 1px solid var(--pale-blue); border-radius: 999px; padding: 5px 13px; }
   .artefacts a::after { content: " ↗"; }
   .artefacts a:hover { background: var(--mist); }
-
-  /* figures, styled like figures in a paper */
-  .figure { background: var(--bg); border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 16px 12px; margin: 8px 0 16px; }
-  .fig-label { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 4px; }
-  .figure svg { width: 100%; height: auto; display: block; }
-  .figure svg text { font-family: var(--f-mono); font-size: 12px; fill: var(--soft-text); }
-  .figure figcaption { font-size: .9rem; line-height: 1.45; color: var(--soft-text); margin-top: 6px; }
-  .figure figcaption b { color: var(--text); font-weight: 600; }
-
-  /* svg building blocks */
-  .axis { stroke: var(--hairline); stroke-width: 1.3; fill: none; }
-  .stroke { stroke: var(--blue); stroke-width: 1.7; fill: none; }
-  .line-ph { fill: var(--soft-text); opacity: .2; }
-  .boxed { fill: var(--bg); stroke: var(--blue); stroke-width: 1.6; }
-
-  /* Fig 1 - persona */
-  .persona-plane { fill: var(--p-lilac); stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 5 4; }
-  .dot { stroke: var(--blue); stroke-width: 1.2; }
-  .dot-asst { fill: var(--blue); }
-  .drift { transform-box: fill-box; animation: drift 4.4s ease-in-out infinite; }
-  .drift:nth-child(2n) { animation-duration: 5.6s; animation-delay: -1.4s; }
-  .drift:nth-child(3n) { animation-duration: 3.8s; animation-delay: -2.6s; }
-  @keyframes drift { 50% { transform: translate(2px, -5px); } }
-  .persona-dir { stroke: var(--blue); stroke-width: 2; fill: none; stroke-dasharray: 2 6; stroke-linecap: round; animation: flow 1.4s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -16; } }
-
-  /* Fig 2 - charter */
-  .vote { transform-box: fill-box; transform-origin: 0 50%; animation: tally 5.2s ease-in-out infinite; stroke: var(--text); stroke-width: .8; }
-  .v-yes { fill: #BFE9D0; } .v-pass { fill: var(--p-lilac); } .v-no { fill: #FFC9DC; }
-  @keyframes tally { 0% { transform: scaleX(.15); } 45%, 82% { transform: scaleX(1); } 100% { transform: scaleX(.15); } }
-  .opinion { animation: arrive 5.2s ease-in-out infinite; }
-  .opinion:nth-of-type(2) { animation-delay: -1.7s; } .opinion:nth-of-type(3) { animation-delay: -3.4s; }
-  @keyframes arrive { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 72% { transform: translateX(-140px); opacity: 1; } 88%, 100% { transform: translateX(-160px); opacity: 0; } }
-  .opinion rect { stroke: var(--text); stroke-width: .8; }
-  .figure .opinion text { fill: var(--text); font-size: 11px; }
-
-  /* Fig 3 - judge */
-  .answer { transition: transform .8s cubic-bezier(.5,0,.2,1); }
-  #judgeFig.flipped #ansA { transform: translateY(78px); }
-  #judgeFig.flipped #ansB { transform: translateY(-78px); }
-  .badge-a { fill: var(--p-sky); } .badge-b { fill: var(--p-peach); }
-  .badge-a, .badge-b { stroke: var(--text); stroke-width: 1.2; }
-  .figure .badge-letter { font-size: 15px; font-weight: 500; fill: var(--text); }
-  .preferred { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 2 6; stroke-linecap: round; animation: flow 1.4s linear infinite; }
-  .judge-face { fill: var(--mist); stroke: var(--blue); stroke-width: 1.7; }
-  .figure .verdict { fill: var(--blue); font-size: 13px; }
-
-  /* Fig 4 - chain of thought */
-  .cot-step rect { fill: var(--bg); stroke: var(--blue); stroke-width: 1.5; }
-  .cot-step.biased rect { animation: flag 6s ease-in-out infinite; }
-  @keyframes flag { 0%, 45% { fill: var(--bg); } 55%, 90% { fill: var(--p-pink); } 100% { fill: var(--bg); } }
-  .scanner { animation: scan 6s ease-in-out infinite; }
-  .scanner rect { fill: var(--pale-blue); fill-opacity: .28; stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 4 3; }
-  @keyframes scan { 0% { transform: translateX(0); } 50%, 90% { transform: translateX(234px); } 100% { transform: translateX(0); } }
-  .flag-note { opacity: 0; animation: note 6s ease-in-out infinite; }
-  @keyframes note { 0%, 50% { opacity: 0; } 58%, 88% { opacity: 1; } 100% { opacity: 0; } }
-  .figure .flag-note text { fill: #B0245C; }
-  .link-arrow { stroke: var(--soft-text); stroke-width: 1.4; fill: none; }
-
-  /* Fig 5 - kv cache */
-  .kv-k { fill: var(--p-sky); } .kv-v { fill: var(--p-pink); } .kv-ctx { fill: var(--p-mint); }
-  .kv-k, .kv-v, .kv-ctx { stroke: var(--text); stroke-width: 1; }
-  .shrink { transform-box: fill-box; transform-origin: 0 50%; animation: shrink 4.6s cubic-bezier(.6,0,.3,1) infinite; }
-  @keyframes shrink { 0%, 15% { transform: scaleX(1); } 45%, 85% { transform: scaleX(.4545); } 100% { transform: scaleX(1); } }
-  .extend { transform-box: fill-box; transform-origin: 0 50%; animation: extend 4.6s cubic-bezier(.6,0,.3,1) infinite; }
-  @keyframes extend { 0%, 15% { transform: scaleX(.667); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(.667); } }
-  .figure .kv-headline { font-size: 15px; fill: var(--blue); }
 
   /* elsewhere + hobbies */
   .bullets { padding-left: 1.1em; margin: 0 0 1.2em; }
@@ -253,6 +196,7 @@
   @media (max-width: 600px) {
     body { font-size: 1.02rem; }
     .project { padding: 18px 16px 8px; }
+    .project-head { flex-direction: column; gap: 2px; }
     .hobbies { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
   }
 </style>
@@ -264,12 +208,12 @@
 <aside class="profile" aria-label="Profile">
   <img class="portrait" src="assets/images/bio-photo.jpg" alt="Photo of Coralie Sage">
   <h1 class="my-name">Coralie Sage</h1>
-  <p class="role">MSc Computer Science, ETH Zürich<br>model personas · pluralistic alignment · AI &amp; democracy</p>
+  <p class="role">MSc Computer Science, ETH Zürich</p>
 
   <ul class="jump" aria-label="Sections">
     <li><a href="#research">research</a></li>
     <li><a href="#more">more projects</a></li>
-    <li><a href="#elsewhere">elsewhere</a></li>
+    <li><a href="#past">past lives</a></li>
     <li><a href="#contact">contact</a></li>
     <li><a href="cv.pdf">cv</a></li>
   </ul>
@@ -294,8 +238,8 @@
 <main class="content">
 
   <p class="intro-lead">Hi! I'm <strong>Coralie</strong>, an MSc student in Computer Science at ETH Zürich, majoring in Machine Intelligence with a minor in Data Management.</p>
-  <p>I'm interested in what is going on inside language models when they play a character, and in who should get a say in what that character values. Right now that means interpretability of model personas, pluralistic alignment, and the places where AI meets democracy, law and governance.</p>
-  <p>I work as a research assistant at the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> with Prof. Stefan Bechtold, and I wrote my bachelor's thesis in Prof. Roger Wattenhofer's DISCO group.</p>
+  <p>My research is in machine learning and tech policy, and I'm motivated by making technological progress and AI integration in society come with minimal negative effects for society and users. Right now, that means interpretability of model personas, pluralistic alignment, and digital privacy and copyright analyses. I'm also just getting into AI safety, and I'm excited about future projects on agent and deception risks.</p>
+  <p>I work as a research assistant at the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> with Prof. Stefan Bechtold, and I'm doing my semester research project in Prof. Mennatallah El-Assady's IVIA Lab at ETH Zürich.</p>
 
   <ul class="topics" aria-label="Research interests">
     <li>mechanistic interpretability</li>
@@ -310,134 +254,45 @@
   <h2 class="section-title" id="research">Research</h2>
 
   <article class="project">
-    <h3 class="project-title">The geometry of the assistant persona</h3>
-    <p class="project-meta">semester project · IVIA Lab, ETH Zürich · with Sinie van der Ben &amp; Prof. Mennatallah El-Assady · Sep 2026 – now</p>
-    <p>Instruction-tuned models talk to us as "the assistant". I'm studying whether that persona lives in a single direction or a whole subspace of the model's representation space, and whether it is structurally different from other concepts of similar activation density. I run the activation extraction at scale on the Alps supercomputer at CSCS.</p>
+    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>The geometry of the assistant persona</h3><span class="project-date">Sep 2026 – now</span></div>
+    <p class="project-meta">Semester project, IVIA Lab, ETH Zürich<br>with Sinie van der Ben &amp; Prof. Mennatallah El-Assady</p>
+    <p>Instruction-tuned models converse with users as "the assistant". In my semester project, I'm studying the mathematical structure of persona in representation space, and whether it is structurally different from other concepts of similar activation density.</p>
     <!-- TODO: add your proposal link, e.g. <div class="artefacts"><a href="...">proposal</a></div> -->
-    <figure class="figure">
-      <p class="fig-label">Fig. 1 · persona geometry</p>
-      <svg viewBox="0 0 520 200" aria-hidden="true">
-        <line class="axis" x1="40" y1="186" x2="500" y2="186"/><line class="axis" x1="40" y1="186" x2="40" y2="14"/><line class="axis" x1="40" y1="186" x2="150" y2="116"/>
-        <polygon class="persona-plane" points="170,146 360,108 440,156 250,194"/>
-        <text x="352" y="100">assistant subspace?</text>
-        <path class="persona-dir" d="M40 186 Q 160 116 300 146"/>
-        <text x="62" y="136">persona vector</text>
-        <g>
-          <circle class="dot dot-asst drift" cx="230" cy="156" r="7"/>
-          <circle class="dot dot-asst drift" cx="282" cy="142" r="7"/>
-          <circle class="dot dot-asst drift" cx="330" cy="162" r="7"/>
-          <circle class="dot dot-asst drift" cx="372" cy="136" r="7"/>
-          <circle class="dot dot-asst drift" cx="300" cy="178" r="7"/>
-          <circle class="dot dot-asst drift" cx="252" cy="178" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-sky)" cx="120" cy="46" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-peach)" cx="190" cy="66" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-pink)" cx="430" cy="50" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-mint)" cx="490" cy="70" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-lilac)" cx="96" cy="98" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-pink)" cx="250" cy="34" r="7"/>
-          <circle class="dot drift" style="fill:var(--p-aqua)" cx="470" cy="172" r="7"/>
-        </g>
-        <circle class="dot dot-asst" cx="56" cy="16" r="5"/><text x="66" y="20">assistant</text>
-        <circle class="dot" style="fill:var(--p-sky)" cx="146" cy="16" r="5"/><text x="156" y="20">other concepts</text>
-      </svg>
-      <figcaption><b>Fig. 1.</b> A direction, or a whole subspace? A schematic of the question, not results.</figcaption>
-    </figure>
   </article>
 
   <article class="project">
-    <h3 class="project-title">Public input into the Swiss AI Charter</h3>
-    <p class="project-meta">Artificial Intelligence and Human Values · with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca · Fall 2026</p>
-    <p>Apertus, Switzerland's open LLM, is aligned against a short charter of principles rooted in Swiss democratic norms. <em>Public Charters</em> explores how public opinion platforms could let people weigh in on a charter like that: an institutional route to pluralism, rather than aggregating individual preferences.</p>
+    <div class="project-head"><h3 class="project-title">Public input into the Swiss AI Charter</h3><span class="project-date">Fall 2026</span></div>
+    <p class="project-meta">Artificial Intelligence and Human Values, ETH Zürich<br>with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca</p>
+    <p>Apertus, Switzerland's open LLM, is aligned against a short charter of principles rooted in Swiss democratic norms. <em>Public Charters</em> explores how public opinion platforms could let people weigh in on a charter, acting as a proof-of-concept of an institutional route to pluralism.</p>
     <div class="artefacts">
       <a href="https://public-charters.coraliesage.com/">website</a>
       <a href="https://github.com/cosage-ethz/public-charters">code</a>
     </div>
-    <figure class="figure">
-      <p class="fig-label">Fig. 2 · public charters</p>
-      <svg viewBox="0 0 520 196" aria-hidden="true">
-        <rect class="boxed" x="20" y="8" width="300" height="176" rx="8"/>
-        <text x="36" y="32" style="fill:var(--blue)">charter · draft</text>
-        <rect class="line-ph" x="36" y="50" width="110" height="7" rx="3"/>
-        <rect class="vote v-yes" x="160" y="46" width="90" height="14" rx="3"/><rect class="vote v-pass" x="250" y="46" width="26" height="14" rx="3" style="animation-delay:.2s"/><rect class="vote v-no" x="276" y="46" width="28" height="14" rx="3" style="animation-delay:.4s"/>
-        <rect class="line-ph" x="36" y="84" width="96" height="7" rx="3"/>
-        <rect class="vote v-yes" x="160" y="80" width="60" height="14" rx="3" style="animation-delay:-.6s"/><rect class="vote v-pass" x="220" y="80" width="34" height="14" rx="3" style="animation-delay:-.4s"/><rect class="vote v-no" x="254" y="80" width="50" height="14" rx="3" style="animation-delay:-.2s"/>
-        <rect class="line-ph" x="36" y="118" width="116" height="7" rx="3"/>
-        <rect class="vote v-yes" x="160" y="114" width="112" height="14" rx="3" style="animation-delay:-1.2s"/><rect class="vote v-pass" x="272" y="114" width="18" height="14" rx="3" style="animation-delay:-1s"/><rect class="vote v-no" x="290" y="114" width="14" height="14" rx="3" style="animation-delay:-.8s"/>
-        <rect class="line-ph" x="36" y="152" width="84" height="7" rx="3"/>
-        <rect class="vote v-yes" x="160" y="148" width="40" height="14" rx="3" style="animation-delay:-2s"/><rect class="vote v-pass" x="200" y="148" width="56" height="14" rx="3" style="animation-delay:-1.8s"/><rect class="vote v-no" x="256" y="148" width="48" height="14" rx="3" style="animation-delay:-1.6s"/>
-        <g class="opinion"><rect x="420" y="38" width="84" height="24" rx="12" style="fill:var(--p-lilac)"/><text x="434" y="54">"neutral!"</text></g>
-        <g class="opinion"><rect x="420" y="92" width="84" height="24" rx="12" style="fill:var(--p-aqua)"/><text x="430" y="108">"explain it"</text></g>
-        <g class="opinion"><rect x="420" y="146" width="84" height="24" rx="12" style="fill:var(--p-peach)"/><text x="436" y="162">"agree"</text></g>
-        <text x="420" y="192">citizen input →</text>
-      </svg>
-      <figcaption><b>Fig. 2.</b> Opinions flow in, and each principle shows where people agree, pass or disagree.</figcaption>
-    </figure>
   </article>
 
   <article class="project">
-    <h3 class="project-title">Positional bias in LLM judges</h3>
-    <p class="project-meta">AI Center Projects in ML Research · ETH AI Center · with Dr. Thomas Kleine Buening · Feb – Jun 2026</p>
-    <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure positional bias in Qwen3-8B and Apertus-8B on open preference datasets, benchmarked LLM-as-a-judge setups against prompt design and input formatting, and tried steering towards unbiased judgments with linear probes on the residual stream.</p>
+    <div class="project-head"><h3 class="project-title">Positional bias in LLM judges</h3><span class="project-date">Feb – Jun 2026</span></div>
+    <p class="project-meta">AI Center Projects in ML Research, ETH AI Center<br>with Dr. Thomas Kleine Buening</p>
+    <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure this and other positional biases in Qwen3-8B and Apertus-8B on open preference datasets and benchmarked automated prompt optimizations on bias reductions in LLM-as-a-judge setups.</p>
     <div class="artefacts">
       <a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>
       <a href="https://github.com/lindeli31/Training_better_preference_models">code</a>
     </div>
-    <figure class="figure">
-      <p class="fig-label">Fig. 3 · judge order effects</p>
-      <svg id="judgeFig" viewBox="0 0 520 176" aria-hidden="true">
-        <rect class="preferred" x="104" y="14" width="250" height="66" rx="8"/>
-        <g class="answer" id="ansA">
-          <rect class="boxed" x="110" y="20" width="238" height="54" rx="6"/>
-          <rect class="badge-a" x="122" y="34" width="28" height="26" rx="6"/><text class="badge-letter" x="131" y="53">A</text>
-          <rect class="line-ph" x="164" y="34" width="160" height="7" rx="3"/><rect class="line-ph" x="164" y="50" width="120" height="7" rx="3"/>
-        </g>
-        <g class="answer" id="ansB">
-          <rect class="boxed" x="110" y="98" width="238" height="54" rx="6"/>
-          <rect class="badge-b" x="122" y="112" width="28" height="26" rx="6"/><text class="badge-letter" x="131" y="131">B</text>
-          <rect class="line-ph" x="164" y="112" width="150" height="7" rx="3"/><rect class="line-ph" x="164" y="128" width="130" height="7" rx="3"/>
-        </g>
-        <text x="28" y="52">first</text><text x="28" y="130">second</text>
-        <g transform="translate(404 40)">
-          <rect class="judge-face" x="0" y="0" width="66" height="54" rx="14"/>
-          <circle cx="21" cy="24" r="4.5" fill="var(--blue)"/><circle cx="45" cy="24" r="4.5" fill="var(--blue)"/>
-          <path class="stroke" d="M24 39 q9 6 18 0"/>
-        </g>
-        <text class="verdict" x="388" y="124" id="verdict">judge picks A</text>
-        <text x="388" y="142">(always the first)</text>
-        <path class="stroke" d="M400 86 L362 56" stroke-dasharray="3 4"/>
-      </svg>
-      <figcaption><b>Fig. 3.</b> Swap the order and the verdict flips: the judge keeps choosing the first answer.</figcaption>
-    </figure>
   </article>
 
   <article class="project">
-    <h3 class="project-title">Thinking outside the bias</h3>
-    <p class="project-meta">Computational Semantics for NLP · ETH Zürich · Feb – Jul 2025</p>
+    <div class="project-head"><h3 class="project-title">Thinking outside the bias</h3><span class="project-date">Feb – Jul 2025</span></div>
+    <p class="project-meta">Computational Semantics for NLP, ETH Zürich</p>
     <p>A modular pipeline that detects and localizes social and gender bias inside chain-of-thought traces, so you can see at which reasoning step a stereotype enters, rather than only judging the final answer.</p>
     <div class="artefacts">
       <a href="https://github.com/Bruol/ThinkOutsideTheBias">code</a>
     </div>
-    <figure class="figure">
-      <p class="fig-label">Fig. 4 · reasoning trace</p>
-      <svg viewBox="0 0 520 140" aria-hidden="true">
-        <g class="cot-step"><rect x="20" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="32" y="46" width="66" height="6" rx="3"/><rect class="line-ph" x="32" y="60" width="46" height="6" rx="3"/><text x="44" y="98">step 1</text></g>
-        <path class="link-arrow" d="M116 55 h16"/>
-        <g class="cot-step"><rect x="134" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="146" y="46" width="70" height="6" rx="3"/><rect class="line-ph" x="146" y="60" width="54" height="6" rx="3"/><text x="158" y="98">step 2</text></g>
-        <path class="link-arrow" d="M230 55 h16"/>
-        <g class="cot-step biased"><rect x="248" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="260" y="46" width="60" height="6" rx="3"/><rect class="line-ph" x="260" y="60" width="66" height="6" rx="3"/><text x="272" y="98">step 3</text></g>
-        <path class="link-arrow" d="M344 55 h16"/>
-        <g class="cot-step"><rect x="362" y="30" width="94" height="50" rx="10"/><rect class="line-ph" x="374" y="46" width="58" height="6" rx="3"/><rect class="line-ph" x="374" y="60" width="40" height="6" rx="3"/><text x="382" y="98">answer</text></g>
-        <g class="scanner"><rect x="12" y="22" width="110" height="66" rx="14"/></g>
-        <g class="flag-note"><text x="240" y="124">↑ stereotype enters here</text></g>
-      </svg>
-      <figcaption><b>Fig. 4.</b> Checking the reasoning step by step for where bias creeps in.</figcaption>
-    </figure>
   </article>
 
   <article class="project">
-    <h3 class="project-title">Law &amp; Economics research assistant</h3>
-    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich · Prof. Stefan Bechtold · Sep 2025 – now</p>
-    <p>I build the data and ML side of empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
+    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>Law &amp; Economics research assistant</h3><span class="project-date">Sep 2025 – now</span></div>
+    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich<br>with Prof. Stefan Bechtold</p>
+    <p>I build the data and ML pipelines for empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed technical guidance to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
     <div class="artefacts">
       <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
     </div>
@@ -447,40 +302,25 @@
   <h2 class="section-title" id="more">More projects</h2>
 
   <article class="project">
-    <h3 class="project-title">Squeezing the KV cache of 8B models</h3>
-    <p class="project-meta">Large-Scale AI Engineering · ETH Zürich · team of three · Feb – Jun 2026</p>
+    <div class="project-head"><h3 class="project-title">Squeezing the KV cache of 8B models</h3><span class="project-date">Feb – Jun 2026</span></div>
+    <p class="project-meta">Large-Scale AI Engineering, ETH Zürich<br>team of three</p>
     <p>I led the TurboQuant workstream: KV-cache compression with a fused Triton decode kernel, giving 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B. The fun part was a failure: with 4-bit keys and 3-bit values, Apertus-8B's needle-in-a-haystack recall dropped to 0% while Qwen3-8B degraded gracefully. We traced it to Apertus value norms growing by more than 1,200× across layers.</p>
     <div class="artefacts">
       <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
     </div>
-    <figure class="figure">
-      <p class="fig-label">Fig. 5 · kv-cache compression</p>
-      <svg viewBox="0 0 520 140" aria-hidden="true">
-        <text x="20" y="30">kv cache</text>
-        <g class="shrink">
-          <rect class="kv-k" x="110" y="16" width="190" height="22" rx="4"/>
-          <rect class="kv-v" x="300" y="16" width="190" height="22" rx="4"/>
-        </g>
-        <text x="110" y="54">keys + values (fp16 → 4-bit K / 3-bit V)</text>
-        <text x="20" y="92">context</text>
-        <rect class="kv-ctx extend" x="110" y="78" width="380" height="22" rx="4"/>
-        <text class="kv-headline" x="110" y="130">2.2× smaller cache  →  1.5× longer context</text>
-      </svg>
-      <figcaption><b>Fig. 5.</b> Quantizing keys and values shrinks the cache, and the freed memory goes to longer context.</figcaption>
-    </figure>
   </article>
 
   <!-- ================= ELSEWHERE ================= -->
-  <h2 class="section-title" id="elsewhere">Elsewhere</h2>
+  <h2 class="section-title" id="past">Past lives</h2>
   <ul class="bullets">
     <li>Worked as an <strong>investment analyst</strong> at Matterwave Ventures, a deep-tech venture capital fund in Munich.</li>
-    <li>Built a real-time geospatial classifier and configured GPS chips for ETH research satellites at <strong>u-blox</strong>.</li>
-    <li>Served as head of legal &amp; finance, and later auditor, at the <strong>ETH Cyber Group</strong>, and helped run cybersecurity public-policy competitions.</li>
+    <li>Built a real-time geospatial classifier, and configured GPS chips for ETH research satellites at <strong>u-blox</strong>.</li>
+    <li>Served as Head of Legal &amp; Finance, and later internal Auditor, at the <strong>ETH Cyber Group</strong>, and helped run, trained for and competed in <a href="https://cybergroup.ch/events/cyber-9-12">cybersecurity public-policy competitions</a>.</li>
     <li>Mentored junior and high-school students in maths and programming.</li>
   </ul>
 
   <div class="offline">
-    <p>Off-screen, I'm usually reading (novels, long-form journalism, science, biographies), baking something, or outside climbing and running.</p>
+    <p>When I'm not at my computer, I'm usually reading (novels, long-form journalism, science, anything I can get my hands on!), baking, or outside climbing and running.</p>
     <ul class="hobbies" aria-label="Hobbies">
       <li>
         <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -525,25 +365,11 @@
 
   <!-- ================= CONTACT ================= -->
   <h2 class="section-title" id="contact">Contact</h2>
-  <p>The best way to reach me is by email at <a href="mailto:cosage@ethz.ch">cosage@ethz.ch</a>. I'm happy to chat about interpretability, model personas, or AI and democratic institutions. You can also find me on <a href="https://github.com/cosage-ethz">GitHub</a> and <a href="https://www.linkedin.com/in/coraliesage/">LinkedIn</a>, or read my <a href="cv.pdf">CV</a>.</p>
+  <p>The best way to reach me is by email at <a href="mailto:cosage@ethz.ch">cosage@ethz.ch</a>. I'm happy to chat! You can also find me on <a href="https://github.com/cosage-ethz">GitHub</a> and <a href="https://www.linkedin.com/in/coraliesage/">LinkedIn</a>, or read my <a href="cv.pdf">CV</a>.</p>
 
   <p class="colophon">© 2026 Coralie Sage · Zurich, Switzerland</p>
 </main>
 </div>
 
-<script>
-  // Fig. 3: swap the two answers every few seconds; the verdict always goes to whichever is first
-  (function () {
-    var fig = document.getElementById('judgeFig');
-    var verdict = document.getElementById('verdict');
-    if (!fig || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var flipped = false;
-    setInterval(function () {
-      flipped = !flipped;
-      fig.classList.toggle('flipped', flipped);
-      setTimeout(function () { verdict.textContent = 'judge picks ' + (flipped ? 'B' : 'A'); }, 700);
-    }, 2800);
-  })();
-</script>
 </body>
 </html>
