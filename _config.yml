@@ -1,9 +1,9 @@
-theme: minimal-mistakes-jekyll
 remote_theme: "mmistakes/minimal-mistakes"
 minimal_mistakes_skin: "default"  # try "dirt", "neon", "plum" etc. for other looks
 
 plugins:
   - jekyll-remote-theme
+  - jekyll-include-cache
 
 title: "Coralie Sage"
 name: "Coralie Sage"
@@ -13,8 +13,8 @@ description: "MSc student in Computer Science at ETH Zürich"
 author:
   name: "Coralie Sage"
   avatar: "/assets/images/bio-photo.jpg"
-  bio: "MSc student in Machine Intelligence at ETH Zürich"
-  location: "City, Country"
+  bio: "MSc Student in Computer Science at ETH Zürich"
+  location: "Zurich, Switzerland"
   links:
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
