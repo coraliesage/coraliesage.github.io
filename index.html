@@ -68,7 +68,8 @@
   /* ---------- page layout: sticky profile column + content column ---------- */
   .layout {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    /* profile column takes about a third of the page (capped on very wide screens) */
+    grid-template-columns: min(calc(33.333vw - 40px), 640px) minmax(0, 1fr);
     padding: 0 0 0 40px;   /* profile column hugs the left edge */
   }
   .profile {
@@ -78,7 +79,7 @@
     height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 52px 0 28px;
+    padding: 52px 32px 28px 0;
   }
   .profile > * { flex-shrink: 0; }
   /* only the Recent list scrolls inside the sidebar */
@@ -93,8 +94,8 @@
   .content {
     max-width: 40rem;
     padding: 56px 24px 90px 0;
-    /* keep the text column roughly centred on wide screens */
-    margin-left: max(40px, calc(50vw - 14rem - 340px));
+    /* keep the text column roughly centred in the space right of the profile */
+    margin-left: max(24px, calc((100vw - min(33.333vw, 680px) - 40rem - 24px) / 2));
   }
 
   /* ---------- profile column ---------- */
@@ -124,11 +125,10 @@
 
   /* ---------- content ---------- */
   .intro-lead { font-size: 1.22rem; line-height: 1.6; }
-  .topics { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .topics li { font-family: var(--f-mono); font-size: .8rem; padding: 6px 12px; border-radius: 8px; color: var(--text); }
-  .topics li:nth-child(6n+1) { background: var(--p-lilac); } .topics li:nth-child(6n+2) { background: var(--p-sky); }
-  .topics li:nth-child(6n+3) { background: var(--p-mint); }  .topics li:nth-child(6n+4) { background: var(--p-pink); }
-  .topics li:nth-child(6n+5) { background: var(--p-peach); } .topics li:nth-child(6n)   { background: var(--p-aqua); }
+  /* pastel highlights on research topics in the intro */
+  .hl { padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hl-lilac { background: var(--p-lilac); } .hl-sky { background: var(--p-sky); } .hl-mint { background: var(--p-mint); }
+  .hl-pink { background: var(--p-pink); }   .hl-peach { background: var(--p-peach); }
 
   .section-title {
     font-family: var(--f-display); font-weight: 500; font-size: 1.75rem; line-height: 1.2;
@@ -189,7 +189,7 @@
   @media (max-width: 1100px) {
     .layout { grid-template-columns: minmax(0, 40rem); justify-content: center; padding: 0 22px; }
     .content { margin-left: 0; padding-right: 0; }
-    .profile { position: static; height: auto; padding-bottom: 8px; }
+    .profile { position: static; height: auto; padding: 52px 0 8px; }
     .profile .updates { overflow: visible; padding-right: 0; }
     .content { padding-top: 24px; }
   }
@@ -238,17 +238,8 @@
 <main class="content">
 
   <p class="intro-lead">Hi! I'm <strong>Coralie</strong>, an MSc student in Computer Science at ETH Zürich, majoring in Machine Intelligence with a minor in Data Management.</p>
-  <p>My research is in machine learning and tech policy, and I'm motivated by making technological progress and AI integration in society come with minimal negative effects for society and users. Right now, that means interpretability of model personas, pluralistic alignment, and digital privacy and copyright analyses. I'm also just getting into AI safety, and I'm excited about future projects on agent and deception risks.</p>
+  <p>My research is in machine learning and tech policy, and I'm motivated by making technological progress and AI integration in society come with minimal negative effects for society and users. Right now, that means <span class="hl hl-lilac">interpretability</span> of <span class="hl hl-sky">model personas</span>, <span class="hl hl-mint">pluralistic alignment</span>, and <span class="hl hl-pink">digital privacy and copyright analyses</span>. I'm also just getting into AI safety, and I'm excited about future projects on <span class="hl hl-peach">agent and deception risks</span>.</p>
   <p>I work as a research assistant at the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> with Prof. Stefan Bechtold, and I'm doing my semester research project in Prof. Mennatallah El-Assady's IVIA Lab at ETH Zürich.</p>
-
-  <ul class="topics" aria-label="Research interests">
-    <li>mechanistic interpretability</li>
-    <li>representation geometry</li>
-    <li>model personas</li>
-    <li>pluralistic alignment</li>
-    <li>evaluation methodology</li>
-    <li>AI &amp; democracy</li>
-  </ul>
 
   <!-- ================= RESEARCH ================= -->
   <h2 class="section-title" id="research">Research</h2>
