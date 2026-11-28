@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coralie Sage</title>
+<meta name="description" content="Coralie Sage, MSc Computer Science student at ETH Zürich. Interpretability of model personas, pluralistic alignment, and AI in democracy and governance.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://coraliesage.com/">
+<meta property="og:title" content="Coralie Sage">
+<meta property="og:description" content="MSc Computer Science, ETH Zürich. Model personas, pluralistic alignment, AI and democracy.">
+<meta property="og:image" content="https://coraliesage.com/assets/images/bio-photo.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Redaction 35';
+    src: url('assets/fonts/redaction-35-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  /* ---------- colours & type ---------- */
+  :root {
+    --bg: #FFFFFF;
+    --text: #111225;
+    --soft-text: #5B5E73;
+    --blue: #002FA7;          /* ultramarine: text accents and links */
+    --pale-blue: #A9C9F5;     /* main accent */
+    --mist: #E3EFFF;          /* light accent fills */
+    --panel: #F2F7FF;         /* project panels */
+    --hairline: #DCE6F5;
+    /* pastel set used in tags and hobby icons */
+    --p-lilac: #ECE3FF; --p-sky: #DDEEFF; --p-mint: #DDF6E7;
+    --p-pink: #FFE3EE;  --p-peach: #FFE6D2; --p-aqua: #DBF5F3;
+    --f-display: 'Fraunces', Georgia, serif;
+    --f-body: 'Source Serif 4', Georgia, serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    /* font for your name: Redaction 35 by MCKL (SIL Open Font License), self-hosted in assets/fonts */
+    --f-name: 'Redaction 35', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--f-body);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    counter-reset: section;
+  }
+  a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--pale-blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .15s;
+  }
+  a:hover { text-decoration-color: var(--blue); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--pale-blue); outline-offset: 2px; }
+  p { margin: 0 0 1em; }
+
+  /* ---------- page layout: sticky profile column + content column ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    padding: 0 0 0 40px;   /* profile column hugs the left edge */
+  }
+  .profile {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 52px 0 28px;
+  }
+  .profile > * { flex-shrink: 0; }
+  /* only the Recent list scrolls inside the sidebar */
+  .profile .updates {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pale-blue) transparent;
+  }
+  .content {
+    max-width: 40rem;
+    padding: 56px 24px 90px 0;
+    /* keep the text column roughly centred on wide screens */
+    margin-left: max(40px, calc(50vw - 14rem - 340px));
+  }
+
+  /* ---------- profile column ---------- */
+  .portrait {
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    object-fit: cover; object-position: 50% 35%;
+    border: 2px solid var(--blue);
+    box-shadow: 0 0 0 8px var(--mist);
+    margin: 8px 0 26px 8px;
+    display: block;
+  }
+  .my-name { font-family: var(--f-name); font-style: normal; font-weight: 400; font-size: 2.35rem; line-height: 1.05; color: var(--blue); margin: 0; }
+  .role { color: var(--soft-text); font-size: .97rem; line-height: 1.5; margin: 8px 0 18px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; padding: 0; list-style: none; font-family: var(--f-mono); font-size: .82rem; }
+  .jump a { text-decoration: none; }
+  .jump a:hover { text-decoration: underline; text-decoration-color: var(--pale-blue); }
+  .socials { display: flex; gap: 10px; margin: 0 0 30px; }
+  .socials a { width: 34px; height: 34px; border-radius: 10px; background: var(--mist); color: var(--blue); display: grid; place-items: center; }
+  .socials a:hover { background: var(--pale-blue); }
+  .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+  .updates-title { font-family: var(--f-mono); font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft-text); margin: 0 0 10px; }
+  .updates { list-style: none; margin: 0; padding: 0; font-size: .92rem; line-height: 1.45; }
+  .updates li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+  .updates time { font-family: var(--f-mono); font-size: .74rem; white-space: nowrap; color: var(--blue); padding-top: 2px; }
+
+  /* ---------- content ---------- */
+  .intro-lead { font-size: 1.22rem; line-height: 1.6; }
+  .topics { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics li { font-family: var(--f-mono); font-size: .8rem; padding: 6px 12px; border-radius: 8px; color: var(--text); }
+  .topics li:nth-child(6n+1) { background: var(--p-lilac); } .topics li:nth-child(6n+2) { background: var(--p-sky); }
+  .topics li:nth-child(6n+3) { background: var(--p-mint); }  .topics li:nth-child(6n+4) { background: var(--p-pink); }
+  .topics li:nth-child(6n+5) { background: var(--p-peach); } .topics li:nth-child(6n)   { background: var(--p-aqua); }
+
+  .section-title {
+    font-family: var(--f-display); font-weight: 500; font-size: 1.75rem; line-height: 1.2;
+    color: var(--blue); margin: 70px 0 20px;
+  }
+  .section-title::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+    display: block;
+    font-family: var(--f-mono); font-size: .75rem; letter-spacing: .14em; color: var(--soft-text);
+    margin-bottom: 2px;
+  }
+
+  .project { background: var(--panel); border-radius: 16px; padding: 24px 26px 12px; margin: 0 0 22px; }
+  .project-title { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 1.27rem; line-height: 1.3; color: var(--blue); margin: 0 0 6px; }
+  .project-meta { font-family: var(--f-mono); font-size: .78rem; line-height: 1.55; color: var(--soft-text); margin: 0 0 12px; }
+  .star { width: 1.25em; height: 1.75em; vertical-align: -0.5em; margin: 0 .3em 0 -.1em; fill: #F7C325; stroke: #E0A70E; stroke-width: 2.5; stroke-linejoin: round; overflow: visible; }
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 4px; }
+  .project-head .project-title { margin: 0; }
+  .project-date { font-family: var(--f-mono); font-size: .78rem; color: var(--blue); white-space: nowrap; }
+  .artefacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+  .artefacts a { font-family: var(--f-mono); font-size: .78rem; text-decoration: none; color: var(--blue); background: var(--bg); border: 1px solid var(--pale-blue); border-radius: 999px; padding: 5px 13px; }
+  .artefacts a::after { content: " ↗"; }
+  .artefacts a:hover { background: var(--mist); }
+
+  /* elsewhere + hobbies */
+  .bullets { padding-left: 1.1em; margin: 0 0 1.2em; }
+  .bullets li { margin: 0 0 9px; padding-left: 4px; }
+  .bullets li::marker { content: "– "; color: var(--pale-blue); }
+  .offline { background: var(--panel); border-radius: 12px; padding: 16px 20px; margin: 0 0 18px; }
+  .offline p { margin: 0 0 12px; }
+  .hobbies { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+  .hobbies li { font-size: .95rem; }
+  .hobbies svg { width: 76px; height: 76px; display: block; margin: 0 auto 4px; overflow: visible; }
+  .ico { stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* reading: a page keeps turning */
+  .page-turn { transform-box: view-box; transform-origin: 32px 50px; animation: turn 3.2s ease-in-out infinite; }
+  @keyframes turn { 0%, 20% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 70%, 100% { transform: scaleX(1); } }
+  /* baking: steam rises off the cake */
+  .steam { fill: none; stroke: var(--pale-blue); stroke-width: 2.4; stroke-linecap: round; animation: steam 2.6s ease-in-out infinite; }
+  .steam:nth-of-type(2) { animation-delay: -.9s; } .steam:nth-of-type(3) { animation-delay: -1.7s; }
+  @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+  /* climbing: a flag flutters on the summit */
+  .flag { transform-box: fill-box; transform-origin: 0 50%; animation: flutter 1.1s ease-in-out infinite alternate; }
+  @keyframes flutter { from { transform: skewY(-8deg) scaleX(1); } to { transform: skewY(6deg) scaleX(.85); } }
+  /* running: the shoe bounces, speed lines whoosh */
+  .bounce { animation: bounce .9s ease-in-out infinite; }
+  @keyframes bounce { 50% { transform: translateY(-5px); } }
+  .whoosh { stroke: var(--pale-blue); stroke-width: 2.4; stroke-linecap: round; animation: whoosh .9s linear infinite; }
+  .whoosh:nth-of-type(2) { animation-delay: -.3s; } .whoosh:nth-of-type(3) { animation-delay: -.6s; }
+  @keyframes whoosh { 0% { transform: translateX(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-12px); opacity: 0; } }
+
+  .colophon { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: .85rem; color: var(--soft-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 40rem); justify-content: center; padding: 0 22px; }
+    .content { margin-left: 0; padding-right: 0; }
+    .profile { position: static; height: auto; padding-bottom: 8px; }
+    .profile .updates { overflow: visible; padding-right: 0; }
+    .content { padding-top: 24px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 1.02rem; }
+    .project { padding: 18px 16px 8px; }
+    .project-head { flex-direction: column; gap: 2px; }
+    .hobbies { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ================= PROFILE ================= -->
+<aside class="profile" aria-label="Profile">
+  <img class="portrait" src="assets/images/bio-photo.jpg" alt="Photo of Coralie Sage">
+  <h1 class="my-name">Coralie Sage</h1>
+  <p class="role">MSc Computer Science, ETH Zürich</p>
+
+  <ul class="jump" aria-label="Sections">
+    <li><a href="#research">research</a></li>
+    <li><a href="#more">more projects</a></li>
+    <li><a href="#past">past lives</a></li>
+    <li><a href="#contact">contact</a></li>
+    <li><a href="cv.pdf">cv</a></li>
+  </ul>
+
+  <div class="socials">
+    <a href="mailto:cosage@ethz.ch" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a>
+    <a href="https://github.com/cosage-ethz" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/coraliesage/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg></a>
+  </div>
+
+  <p class="updates-title">Recent</p>
+  <ul class="updates">
+    <li><time>Nov 2026</time><span>Finished the Technical AI Safety course at Zurich AI Safety.</span></li>
+    <li><time>Fall 2026</time><span>Launched <a href="https://public-charters.coraliesage.com/">Public Charters</a>, a course project on public input into the Swiss AI Charter.</span></li>
+    <li><time>Sep 2026</time><span>Started my semester project on the geometry of the assistant persona at the IVIA Lab.</span></li>
+    <li><time>Jun 2026</time><span>Wrapped up our positional-bias project at the ETH AI Center (<a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>).</span></li>
+    <li><time>Sep 2025</time><span>Joined the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> as a research assistant.</span></li>
+  </ul>
+</aside>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+
+  <p class="intro-lead">Hi! I'm <strong>Coralie</strong>, an MSc student in Computer Science at ETH Zürich, majoring in Machine Intelligence with a minor in Data Management.</p>
+  <p>My research is in machine learning and tech policy, and I'm motivated by making technological progress and AI integration in society come with minimal negative effects for society and users. Right now, that means interpretability of model personas, pluralistic alignment, and digital privacy and copyright analyses. I'm also just getting into AI safety, and I'm excited about future projects on agent and deception risks.</p>
+  <p>I work as a research assistant at the <a href="https://lawecon.ethz.ch/about-us/ip-group.html">Center for Law &amp; Economics</a> with Prof. Stefan Bechtold, and I'm doing my semester research project in Prof. Mennatallah El-Assady's IVIA Lab at ETH Zürich.</p>
+
+  <ul class="topics" aria-label="Research interests">
+    <li>mechanistic interpretability</li>
+    <li>representation geometry</li>
+    <li>model personas</li>
+    <li>pluralistic alignment</li>
+    <li>evaluation methodology</li>
+    <li>AI &amp; democracy</li>
+  </ul>
+
+  <!-- ================= RESEARCH ================= -->
+  <h2 class="section-title" id="research">Research</h2>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>The geometry of the assistant persona</h3><span class="project-date">Sep 2026 – now</span></div>
+    <p class="project-meta">Semester project, IVIA Lab, ETH Zürich<br>with Sinie van der Ben &amp; Prof. Mennatallah El-Assady</p>
+    <p>Instruction-tuned models converse with users as "the assistant". In my semester project, I'm studying the mathematical structure of persona in representation space, and whether it is structurally different from other concepts of similar activation density.</p>
+    <!-- TODO: add your proposal link, e.g. <div class="artefacts"><a href="...">proposal</a></div> -->
+  </article>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title">Public input into the Swiss AI Charter</h3><span class="project-date">Fall 2026</span></div>
+    <p class="project-meta">Artificial Intelligence and Human Values, ETH Zürich<br>with Prof. Margarita Boenig-Liptsin &amp; Marco Dell'Orca</p>
+    <p>Apertus, Switzerland's open LLM, is aligned against a short charter of principles rooted in Swiss democratic norms. <em>Public Charters</em> explores how public opinion platforms could let people weigh in on a charter, acting as a proof-of-concept of an institutional route to pluralism.</p>
+    <div class="artefacts">
+      <a href="https://public-charters.coraliesage.com/">website</a>
+      <a href="https://github.com/cosage-ethz/public-charters">code</a>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title">Positional bias in LLM judges</h3><span class="project-date">Feb – Jun 2026</span></div>
+    <p class="project-meta">AI Center Projects in ML Research, ETH AI Center<br>with Dr. Thomas Kleine Buening</p>
+    <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure this and other positional biases in Qwen3-8B and Apertus-8B on open preference datasets and benchmarked automated prompt optimizations on bias reductions in LLM-as-a-judge setups.</p>
+    <div class="artefacts">
+      <a href="https://drive.google.com/file/d/1blVmlYY4cH2QiXHarCEW0HCXiCLBrvy7/view?usp=sharing">poster</a>
+      <a href="https://github.com/lindeli31/Training_better_preference_models">code</a>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title">Thinking outside the bias</h3><span class="project-date">Feb – Jul 2025</span></div>
+    <p class="project-meta">Computational Semantics for NLP, ETH Zürich</p>
+    <p>A modular pipeline that detects and localizes social and gender bias inside chain-of-thought traces, so you can see at which reasoning step a stereotype enters, rather than only judging the final answer.</p>
+    <div class="artefacts">
+      <a href="https://github.com/Bruol/ThinkOutsideTheBias">code</a>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>Law &amp; Economics research assistant</h3><span class="project-date">Sep 2025 – now</span></div>
+    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich<br>with Prof. Stefan Bechtold</p>
+    <p>I build the data and ML pipelines for empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed technical guidance to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
+    <div class="artefacts">
+      <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
+    </div>
+  </article>
+
+  <!-- ================= MORE PROJECTS ================= -->
+  <h2 class="section-title" id="more">More projects</h2>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title">Squeezing the KV cache of 8B models</h3><span class="project-date">Feb – Jun 2026</span></div>
+    <p class="project-meta">Large-Scale AI Engineering, ETH Zürich<br>team of three</p>
+    <p>I led the TurboQuant workstream: KV-cache compression with a fused Triton decode kernel, giving 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B. The fun part was a failure: with 4-bit keys and 3-bit values, Apertus-8B's needle-in-a-haystack recall dropped to 0% while Qwen3-8B degraded gracefully. We traced it to Apertus value norms growing by more than 1,200× across layers.</p>
+    <div class="artefacts">
+      <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
+    </div>
+  </article>
+
+  <!-- ================= ELSEWHERE ================= -->
+  <h2 class="section-title" id="past">Past lives</h2>
+  <ul class="bullets">
+    <li>Worked as an <strong>investment analyst</strong> at Matterwave Ventures, a deep-tech venture capital fund in Munich.</li>
+    <li>Built a real-time geospatial classifier, and configured GPS chips for ETH research satellites at <strong>u-blox</strong>.</li>
+    <li>Served as Head of Legal &amp; Finance, and later internal Auditor, at the <strong>ETH Cyber Group</strong>, and helped run, trained for and competed in <a href="https://cybergroup.ch/events/cyber-9-12">cybersecurity public-policy competitions</a>.</li>
+    <li>Mentored junior and high-school students in maths and programming.</li>
+  </ul>
+
+  <div class="offline">
+    <p>When I'm not at my computer, I'm usually reading (novels, long-form journalism, science, anything I can get my hands on!), baking, or outside climbing and running.</p>
+    <ul class="hobbies" aria-label="Hobbies">
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ico" d="M6 16c9-3 18-2 26 3v32c-8-5-17-6-26-3z" fill="var(--p-lilac)"/>
+          <path class="ico" d="M58 16c-9-3-18-2-26 3v32c8-5 17-6 26-3z" fill="var(--p-lilac)"/>
+          <g class="page-turn"><path class="ico" d="M32 19c6-3.5 13-4 20-2v30c-7-2-14-1.5-20 2z" fill="var(--bg)"/>
+          <path class="ico" d="M38 25h9M38 31h9M38 37h6" fill="none" stroke-width="1.6"/></g>
+        </svg>reading
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="steam" d="M24 18c-3-4 3-6 0-10"/>
+          <path class="steam" d="M32 16c-3-4 3-6 0-10"/>
+          <path class="steam" d="M40 18c-3-4 3-6 0-10"/>
+          <path class="ico" d="M12 34h40l-4 20H16z" fill="var(--p-peach)"/>
+          <path class="ico" d="M12 34c0-7 9-11 20-11s20 4 20 11z" fill="var(--p-pink)"/>
+          <path class="ico" d="M20 42v8M28 42v8M36 42v8M44 42v8" fill="none" stroke-width="1.6"/>
+        </svg>baking
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ico" d="M4 56 24 22l8 12 8-10 20 32z" fill="var(--p-sky)"/>
+          <path class="ico" d="M19 30l5 4 5-5" fill="none" stroke-width="1.8"/>
+          <path class="ico" d="M24 22V8" fill="none"/>
+          <path class="flag ico" d="M24 8h14l-4 5 4 5H24z" fill="var(--p-mint)" stroke-width="1.8"/>
+        </svg>climbing
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <line class="whoosh" x1="2" y1="30" x2="12" y2="30"/>
+          <line class="whoosh" x1="0" y1="38" x2="10" y2="38"/>
+          <line class="whoosh" x1="4" y1="46" x2="12" y2="46"/>
+          <g class="bounce">
+            <path class="ico" d="M16 40c5 0 8-2 11-7l5 3c3 2 7 2 10 1l12 3c2 1 3 2.5 3 4.5V48H16z" fill="var(--p-aqua)"/>
+            <path class="ico" d="M16 48h41" fill="none"/>
+            <path class="ico" d="M30 36l3-3M34 38l3-3" fill="none" stroke-width="1.8"/>
+          </g>
+        </svg>running
+      </li>
+    </ul>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <h2 class="section-title" id="contact">Contact</h2>
+  <p>The best way to reach me is by email at <a href="mailto:cosage@ethz.ch">cosage@ethz.ch</a>. I'm happy to chat! You can also find me on <a href="https://github.com/cosage-ethz">GitHub</a> and <a href="https://www.linkedin.com/in/coraliesage/">LinkedIn</a>, or read my <a href="cv.pdf">CV</a>.</p>
+
+  <p class="colophon">© 2026 Coralie Sage · Zurich, Switzerland</p>
+</main>
+</div>
+
+</body>
+</html>
