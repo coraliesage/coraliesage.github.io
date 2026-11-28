@@ -271,6 +271,27 @@
   </article>
 
   <article class="project">
+    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>Law &amp; Economics research assistant</h3><span class="project-date">Sep 2025 – now</span></div>
+    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich<br>with Prof. Stefan Bechtold</p>
+    <p>I build the data and ML pipelines for empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed technical guidance to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
+    <div class="artefacts">
+      <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
+    </div>
+  </article>
+
+  <!-- ================= MORE PROJECTS ================= -->
+  <h2 class="section-title" id="more">More projects</h2>
+
+  <article class="project">
+    <div class="project-head"><h3 class="project-title">Squeezing the KV cache of 8B models</h3><span class="project-date">Feb – Jun 2026</span></div>
+    <p class="project-meta">Large-Scale AI Engineering, ETH Zürich<br>team of three</p>
+    <p>I led the TurboQuant in my student project, implementing KV-cache compression with a fused Triton decode kernel. We achieved 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B.</p>
+    <div class="artefacts">
+      <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
+    </div>
+  </article>
+
+  <article class="project">
     <div class="project-head"><h3 class="project-title">Positional bias in LLM judges</h3><span class="project-date">Feb – Jun 2026</span></div>
     <p class="project-meta">AI Center Projects in ML Research, ETH AI Center<br>with Dr. Thomas Kleine Buening</p>
     <p>When an LLM compares two answers, it often prefers whichever one it read first. We built a pipeline to measure this and other positional biases in Qwen3-8B and Apertus-8B on open preference datasets and benchmarked automated prompt optimizations on bias reductions in LLM-as-a-judge setups.</p>
@@ -286,27 +307,6 @@
     <p>A modular pipeline that detects and localizes social and gender bias inside chain-of-thought traces, so you can see at which reasoning step a stereotype enters, rather than only judging the final answer.</p>
     <div class="artefacts">
       <a href="https://github.com/Bruol/ThinkOutsideTheBias">code</a>
-    </div>
-  </article>
-
-  <article class="project">
-    <div class="project-head"><h3 class="project-title"><svg class="star" viewBox="0 0 100 140" aria-hidden="true"><path d="M49.0 6.0 L55.4 53.1 L75.9 41.0 L63.0 60.9 L98.0 66.8 L62.8 71.7 L75.2 93.1 L55.1 79.0 L50.0 136.0 L44.8 79.0 L25.7 91.2 L37.1 71.4 L0.0 65.1 L37.2 60.4 L25.0 40.1 L44.6 53.1Z"/></svg>Law &amp; Economics research assistant</h3><span class="project-date">Sep 2025 – now</span></div>
-    <p class="project-meta">Center for Law &amp; Economics, ETH Zürich<br>with Prof. Stefan Bechtold</p>
-    <p>I build the data and ML pipelines for empirical legal research: LLM pipelines that read end-user license agreements and chatbot data for legal attributes at scale, and new methods to detect how websites handle the Global Privacy Control signal, which fed into a paper on GDPR and CCPA compliance. I've contributed technical guidance to 4+ papers and talks, including collaborations with UvA, the University of Pennsylvania and HEC Lausanne.</p>
-    <div class="artefacts">
-      <a href="https://lawecon.ethz.ch/about-us/ip-group.html">the group</a>
-    </div>
-  </article>
-
-  <!-- ================= MORE PROJECTS ================= -->
-  <h2 class="section-title" id="more">More projects</h2>
-
-  <article class="project">
-    <div class="project-head"><h3 class="project-title">Squeezing the KV cache of 8B models</h3><span class="project-date">Feb – Jun 2026</span></div>
-    <p class="project-meta">Large-Scale AI Engineering, ETH Zürich<br>team of three</p>
-    <p>I led the TurboQuant workstream: KV-cache compression with a fused Triton decode kernel, giving 2.2× compression and 1.5× longer maximum context on Apertus-8B and Qwen3-8B. The fun part was a failure: with 4-bit keys and 3-bit values, Apertus-8B's needle-in-a-haystack recall dropped to 0% while Qwen3-8B degraded gracefully. We traced it to Apertus value norms growing by more than 1,200× across layers.</p>
-    <div class="artefacts">
-      <a href="https://github.com/cosage-ethz/lsaie-gipfelsturm">code</a>
     </div>
   </article>
 
